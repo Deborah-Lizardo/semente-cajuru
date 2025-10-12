@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block title %}Gestão de Voluntários - Admin{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Header -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px;">
+        <div>
+            <h1 style="font-size: 2.5rem; color: var(--cor-cinza-texto); margin-bottom: 8px;">
+                Gestão de Voluntários
+            </h1>
+            <p style="color: var(--cor-cinza-texto);">
+                Gerencie todos os voluntários do programa hospitalar
+            </p>
+        </div>
+    </div>
+
+    <!-- Estatísticas -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 32px;">
+        <div class="card" style="text-align: center;">
+            <div style="background-color: #dbeafe; width: 50px; height: 50px; border-radius: 50%; margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">👥</div>
+            <div style="font-size: 2rem; font-weight: bold; color: var(--cor-cinza-texto);">{{ voluntarios|length }}</div>
+            <div style="font-size: 0.9rem; color: var(--cor-cinza-texto);">Total de Voluntários</div>
+        </div>
+        
+        <div class="card" style="text-align: center;">
+            <div style="background-color: var(--cor-verde-claro); width: 50px; height: 50px; border-radius: 50%; margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">✅</div>
+            <div style="font-size: 2rem; font-weight: bold; color: var(--cor-cinza-texto);">{{ voluntarios|selectattr('status', 'equalto', 'Ativo')|list|length }}</div>
+            <div style="font-size: 0.9rem; color: var(--cor-cinza-texto);">Voluntários Ativos</div>
+        </div>
+        
+        <div class="card" style="text-align: center;">
+            <div style="background-color: #fef3c7; width: 50px; height: 50px; border-radius: 50%; margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">⏳</div>
+            <div style="font-size: 2rem; font-weight: bold; color: var(--cor-cinza-texto);">0</div>
+            <div style="font-size: 0.9rem; color: var(--cor-cinza-texto);">Aguardando Aprovação</div>
+        </div>
+    </div>
+
+    <!-- Filtros -->
+    <div class="card" style="margin-bottom: 32px;">
+        <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 16px;">
+            <input type="text" placeholder="Buscar por nome ou email..." class="form-input">
+            <select class="form-select">
+                <option>Todos os Status</option>
+                <option>Ativo</option>
+                <option>Inativo</option>
+                <option>Pendente</option>
+            </select>
+            <select class="form-select">
+                <option>Todas as Áreas</option>
+                <option>Acompanhamento</option>
+                <option>Recreação</option>
+                <option>Apoio Familiar</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Tabela de Voluntários -->
+    <div class="card">
+        <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr style="background-color: var(--cor-bege-claro);">
+                        <th style="padding: 12px; text-align: left; font-weight: 600; color: var(--cor-cinza-texto);">Voluntário</th>
+                        <th style="padding: 12px; text-align: left; font-weight: 600; color: var(--cor-cinza-texto);">Contato</th>
+                        <th style="padding: 12px; text-align: left; font-weight: 600; color: var(--cor-cinza-texto);">Área</th>
+                        <th style="padding: 12px; text-align: left; font-weight: 600; color: var(--cor-cinza-texto);">Status</th>
+                        <th style="padding: 12px; text-align: left; font-weight: 600; color: var(--cor-cinza-texto);">Horas</th>
+                        <th style="padding: 12px; text-align: left; font-weight: 600; color: var(--cor-cinza-texto);">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for voluntario in voluntarios %}
+                    <tr style="border-bottom: 1px solid var(--cor-cinza-claro);">
+                        <td style="padding: 12px;">
+                            <div style="display: flex; align-items: center;">
+                                <div style="background-color: var(--cor-verde-claro); width: 40px; height: 40px; border-radius: 50%; margin-right: 12px; display: flex; align-items: center; justify-content: center; font-size: 1rem;">👤</div>
+                                <div>
+                                    <div style="font-weight: 600; color: var(--cor-cinza-texto);">{{ voluntario.nome }}</div>
+                                    <div style="font-size: 0.9rem; color: #6b7280;">ID: {{ voluntario.id }}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td style="padding: 12px;">
+                            <div style="font-size: 0.9rem; color: var(--cor-cinza-texto);">
+                                <div style="margin-bottom: 4px;">📧 {{ voluntario.email }}</div>
+                                <div>📞 {{ voluntario.telefone }}</div>
+                            </div>
+                        </td>
+                        <td style="padding: 12px;">
+                            <span style="background-color: #dbeafe; color: #1e40af; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem;">
+                                {{ voluntario.area }}
+                            </span>
+                        </td>
+                        <td style="padding: 12px;">
+                            <span style="background-color: {{ 'var(--cor-verde-claro)' if voluntario.status == 'Ativo' else '#fef2f2' }}; color: {{ 'var(--cor-verde-tenista)' if voluntario.status == 'Ativo' else 'var(--cor-erro)' }}; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem;">
+                                {{ voluntario.status }}
+                            </span>
+                        </td>
+                        <td style="padding: 12px;">
+                            <div style="display: flex; align-items: center;">
+                                <span style="margin-right: 4px;">⏰</span>
+                                <span style="font-weight: 600;">{{ voluntario.horas_total }}h</span>
+                            </div>
+                        </td>
+                        <td style="padding: 12px;">
+                            <div style="display: flex; gap: 8px;">
+                                <button style="padding: 6px 12px; background-color: var(--cor-verde-tenista); color: white; border-radius: 6px; font-size: 0.8rem;">Ver</button>
+                                <button style="padding: 6px 12px; background-color: #3b82f6; color: white; border-radius: 6px; font-size: 0.8rem;">Editar</button>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

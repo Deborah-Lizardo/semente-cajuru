@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Hospital Cajuru - Voluntariado{% endblock %}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/default/reset.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/default/base.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="{{ url_for('public.home') }}" class="logo">
+                  <img src="../static/images/logo.svg" alt="Projeto Semente Cajuru" class="logo-icon" />
+                  Projeto Semente Cajuru
+                </a>
+                <nav class="nav-menu">
+                    {% if session.usuario_logado %}
+                        {% if session.tipo == 'admin' %}
+                            <a href="{{ url_for('admin.dashboard') }}">Dashboard</a>
+                            <a href="{{ url_for('admin.gestao_voluntarios') }}">Voluntários</a>
+                            <a href="{{ url_for('admin.gestao_atividades') }}">Atividades</a>
+                            <a href="{{ url_for('admin.admin_transparencia') }}">Transparência</a>
+                        {% else %}
+                            <a href="{{ url_for('volunteer.dashboard') }}">Dashboard</a>
+                            <a href="{{ url_for('volunteer.comunicacao') }}">Comunicação</a>
+                            <a href="{{ url_for('volunteer.perfil') }}">Meu Perfil</a>
+                        {% endif %}
+                        <a href="{{ url_for('auth.logout') }}" class="btn btn-secondary">Sair</a>
+                    {% else %}
+                        <a href="{{ url_for('public.home') }}">Início</a>
+                        <a href="{{ url_for('public.transparencia') }}">Portal Transparência</a>
+                        <a href="{{ url_for('public.cadastro') }}">Participe</a>
+                        <a href="{{ url_for('auth.login') }}" class="btn btn-primary">Entrar</a>
+                    {% endif %}
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="container">
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ 'success' if category == 'success' else 'error' }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Hospital Cajuru</h3>
+                    <p>Conectando corações e transformando vidas através do voluntariado.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Links Rápidos</h3>
+                    <a href="{{ url_for('public.home') }}">Início</a>
+                    <a href="{{ url_for('public.transparencia') }}">Transparência</a>
+                    <a href="{{ url_for('public.cadastro') }}">Fazer Parte</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contatos</h3>
+                    <p> <i class="fa-solid fa-phone"></i> (41) 3320-3000</p>
+                    <p> <i class="fa-solid fa-envelope"></i> voluntariado@cajuru.com.br</p>
+                    <p> <i class="fa-solid fa-location-dot"></i> Av. São José, 300<br>Cristo Rei, Curitiba - PR</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

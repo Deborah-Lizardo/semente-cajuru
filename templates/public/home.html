@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/home.css') }}">
+{% endblock %}
+{% block content %}
+<section class="hero-section">
+    <div class="container">
+        <h1 class="hero-title">Doe seu tempo e mude histórias.</h1>
+        <p class="hero-subtitle">
+            No Hospital Cajuru, o cuidado é mais que ciência,
+            é abraço, é calor, é presença que transforma.
+            Venha ser parte dessa história de amor e esperança.
+        </p>
+        <div class="hero-buttons">
+            <a href="{{ url_for('public.cadastro') }}" class="btn btn-primary">Seja voluntário</a>
+            <a href="{{ url_for('public.transparencia') }}" class="btn btn-secondary">Nosso impacto</a>
+        </div>
+    </div>
+</section>
+
+<section class="features-section">
+    <div class="container">
+        <h2 class="section-title">Plantando Sementes de Solidariedade</h2>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto; font-size: 1.2rem; color: var(--cor-cinza-texto);">
+            Desde 2020, o Hospital Universitário Cajuru conta com voluntários que dedicam seu tempo para apoiar pacientes e familiares com atenção e carinho.
+            Mais que ajudar, nossos voluntários acompanham de perto, criando uma rede de solidariedade que transforma vidas e fortalece nossa comunidade. Venha fazer parte desse cuidado!
+        </p>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-seedling"></i></div>
+                <h3 class="feature-title">Faça a Diferença</h3>
+                <p class="feature-description">
+                    Seu tempo e cuidado podem transformar a experiência hospitalar de centenas de pacientes.
+                </p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-hand-holding-heart"></i></div>
+                <h3 class="feature-title">Comunidade Acolhedora</h3>
+                <p class="feature-description">
+                    Junte-se a uma rede de voluntários comprometidos com o bem-estar e a humanização do cuidado.
+                </p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-user-clock"></i></div>
+                <h3 class="feature-title">Horários de Atendimento</h3>
+                <p class="feature-description">
+                   Disponibilizamos até 15 horas semanais, com atendimento de segunda a sexta, das 8h às 17h30, e aos sábados, das 8h às 12h.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="stats-section">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-number">350+</div>
+                <div class="stat-label">Voluntários Ativos</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">15.000+</div>
+                <div class="stat-label">Horas Doadas</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">R$ 2.5M</div>
+                <div class="stat-label">Economia Gerada</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">98%</div>
+                <div class="stat-label">Satisfação</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="features-section">
+    <div class="container">
+        <h2 class="section-title">Do Primeiro Contato à Atuação</h2>
+        <p style="text-align: center; max-width: 600px; margin: 0 auto var(--espacamento-grande); font-size: 1.1rem;">
+            Um processo simples e acolhedor para você começar sua jornada como voluntário
+        </p>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">1</div>
+                <h3 class="feature-title">Cadastre-se</h3>
+                <p class="feature-description">
+                    Preencha nosso formulário simples com suas informações.
+                </p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">2</div>
+                <h3 class="feature-title">Agende sua Entrevista</h3>
+                <p class="feature-description">
+                    É necessário o agendamento com o Núcleo de Voluntariado do Hospital.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">3</div>
+                <h3 class="feature-title">Participe da Entrevista</h3>
+                <p class="feature-description">
+                    No dia marcado, participe da entrevista para conhecer melhor o projeto e compartilhar suas motivações.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">4</div>
+                <h3 class="feature-title">Capacitação</h3>
+                <p class="feature-description">
+                    Através do Programa Acolher, você conhecerá a unidade, nossa história, normas, rotinas e procedimentos.
+                </p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">5</div>
+                <h3 class="feature-title">Termo de Adesão</h3>
+                <p class="feature-description">
+                    Para concluir sua inscrição, é necessário assinar o Termo de Adesão ao Serviço Voluntário.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">6</div>
+                <h3 class="feature-title">Comece a Ajudar</h3>
+                <p class="feature-description">
+                    Inicie sua jornada como voluntário e faça parte desta transformação.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cta-section">
+    <div class="container">
+        <h2 class="cta-title">Pronto para fazer a diferença?</h2>
+        <p class="cta-description">
+            O Hospital Universitário Cajuru (HUC) precisa da sua ajuda para salvar milhares de vidas.
+        </p>
+        <a href="{{ url_for('public.cadastro') }}" class="btn btn-primary">Quero ser voluntário</a>
+    </div>
+</section>
+{% endblock %}

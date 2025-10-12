@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+
+{% block title %}Portal da Transparência - Hospital Cajuru{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Header -->
+    <div style="text-align: center; padding: 60px 0; background-color: var(--cor-bege-claro); margin: -32px -16px 32px; border-radius: var(--border-radius);">
+        <h1 style="font-size: 2.5rem; color: var(--cor-cinza-texto); margin-bottom: 16px;">
+            Portal da Transparência
+        </h1>
+        <p style="font-size: 1.2rem; color: var(--cor-cinza-texto); max-width: 600px; margin: 0 auto;">
+            Acompanhe o impacto real do nosso programa de voluntariado através de dados transparentes
+        </p>
+    </div>
+
+    <!-- Estatísticas Principais -->
+    <div class="stats-cards">
+        <div class="stat-card">
+            <div class="stat-card-icon green">👥</div>
+            <div class="stat-card-number">{{ dados.total_voluntarios }}</div>
+            <div class="stat-card-label">Voluntários Ativos</div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-card-icon blue">⏰</div>
+            <div class="stat-card-number">{{ "{:,}".format(dados.total_horas) }}</div>
+            <div class="stat-card-label">Horas Doadas</div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-card-icon green">💰</div>
+            <div class="stat-card-number">R$ {{ "%.1f"|format(dados.economia_gerada / 1000000) }}M</div>
+            <div class="stat-card-label">Economia Gerada</div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-card-icon purple">⭐</div>
+            <div class="stat-card-number">{{ dados.satisfacao }}%</div>
+            <div class="stat-card-label">Taxa de Satisfação</div>
+        </div>
+    </div>
+
+    <!-- Detalhes do Impacto -->
+    <div class="card">
+        <h2 style="color: var(--cor-verde-tenista); margin-bottom: 24px; text-align: center;">
+            Detalhamento do Impacto Social
+        </h2>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 32px; text-align: center;">
+            <div>
+                <div style="background-color: var(--cor-verde-claro); width: 60px; height: 60px; border-radius: 50%; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
+                    🏥
+                </div>
+                <h3 style="color: var(--cor-cinza-texto); margin-bottom: 8px;">Pacientes Atendidos</h3>
+                <p style="font-size: 2rem; font-weight: bold; color: var(--cor-verde-tenista); margin-bottom: 8px;">8.420</p>
+                <p style="color: var(--cor-cinza-texto); font-size: 0.9rem;">Pacientes receberam apoio direto dos voluntários este ano</p>
+            </div>
+            
+            <div>
+                <div style="background-color: #dbeafe; width: 60px; height: 60px; border-radius: 50%; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
+                    📊
+                </div>
+                <h3 style="color: var(--cor-cinza-texto); margin-bottom: 8px;">Tempo de Permanência</h3>
+                <p style="font-size: 2rem; font-weight: bold; color: #3b82f6; margin-bottom: 8px;">-18%</p>
+                <p style="color: var(--cor-cinza-texto); font-size: 0.9rem;">Redução no tempo médio de internação com apoio dos voluntários</p>
+            </div>
+            
+            <div>
+                <div style="background-color: #f3e8ff; width: 60px; height: 60px; border-radius: 50%; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
+                    🏆
+                </div>
+                <h3 style="color: var(--cor-cinza-texto); margin-bottom: 8px;">Qualidade do Atendimento</h3>
+                <p style="font-size: 2rem; font-weight: bold; color: #8b5cf6; margin-bottom: 8px;">4.9/5</p>
+                <p style="color: var(--cor-cinza-texto); font-size: 0.9rem;">Avaliação média dos pacientes sobre o atendimento humanizado</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gráficos Simulados -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 32px; margin-top: 32px;">
+        <div class="card">
+            <h3 style="color: var(--cor-verde-tenista); margin-bottom: 16px;">📈 Evolução Mensal de Horas</h3>
+            <div style="height: 200px; background-color: var(--cor-bege-claro); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--cor-cinza-texto);">
+                [Gráfico de barras mostrando horas por mês]
+            </div>
+        </div>
+        
+        <div class="card">
+            <h3 style="color: var(--cor-verde-tenista); margin-bottom: 16px;">🥧 Voluntários por Área</h3>
+            <div style="height: 200px; background-color: var(--cor-bege-claro); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--cor-cinza-texto);">
+                [Gráfico de pizza mostrando distribuição por área]
+            </div>
+        </div>
+    </div>
+
+    <!-- Metodologia -->
+    <div class="card" style="margin-top: 32px;">
+        <h2 style="color: var(--cor-verde-tenista); margin-bottom: 24px;">Metodologia e Transparência</h2>
+        
+        <div style="display: grid; gap: 24px;">
+            <div>
+                <h4 style="color: var(--cor-cinza-texto); margin-bottom: 8px;">Economia Gerada</h4>
+                <p style="color: var(--cor-cinza-texto); line-height: 1.6;">
+                    Calculamos o valor das horas de voluntariado com base no salário médio de profissionais 
+                    equivalentes na área de saúde, multiplicado pelas horas efetivamente trabalhadas.
+                </p>
+            </div>
+            
+            <div>
+                <h4 style="color: var(--cor-cinza-texto); margin-bottom: 8px;">Horas de Voluntariado</h4>
+                <p style="color: var(--cor-cinza-texto); line-height: 1.6;">
+                    Todas as horas são registradas através do nosso sistema interno, com validação 
+                    pelos coordenadores de área e confirmação eletrônica pelos voluntários.
+                </p>
+            </div>
+            
+            <div>
+                <h4 style="color: var(--cor-cinza-texto); margin-bottom: 8px;">Taxa de Satisfação</h4>
+                <p style="color: var(--cor-cinza-texto); line-height: 1.6;">
+                    Baseada em pesquisas mensais com pacientes, familiares e voluntários, 
+                    com metodologia validada por instituição externa independente.
+                </p>
+            </div>
+        </div>
+        
+        <div style="background-color: var(--cor-verde-claro); padding: 16px; border-radius: 8px; margin-top: 24px;">
+            <p style="color: var(--cor-verde-tenista); font-size: 0.9rem;">
+                <strong>Auditoria:</strong> Todos os dados são auditados trimestralmente por empresa especializada 
+                em análise de dados de terceiro setor, garantindo a veracidade das informações apresentadas.
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/dashboard.css') }}">
+{% endblock %}

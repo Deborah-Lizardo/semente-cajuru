@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+
+{% block title %}Gestão da Transparência - Admin{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/forms.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Header -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px;">
+        <div>
+            <h1 style="font-size: 2.5rem; color: var(--cor-cinza-texto); margin-bottom: 8px;">
+                Gestão do Portal da Transparência
+            </h1>
+            <p style="color: var(--cor-cinza-texto);">
+                Atualize os dados que serão exibidos no portal público
+            </p>
+        </div>
+        <button class="btn btn-primary">💾 Salvar Alterações</button>
+    </div>
+
+    <!-- Visualização Rápida -->
+    <div style="background: linear-gradient(135deg, var(--cor-verde-claro) 0%, #dcfce7 100%); padding: 24px; border-radius: 12px; margin-bottom: 32px; border: 1px solid var(--cor-verde-tenista);">
+        <div style="display: flex; align-items: center; margin-bottom: 16px;">
+            <span style="font-size: 1.5rem; margin-right: 12px;">📊</span>
+            <h2 style="color: var(--cor-verde-tenista); margin: 0;">Visualização Rápida</h2>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; text-align: center;">
+            <div>
+                <div style="font-size: 2rem; font-weight: bold; color: var(--cor-verde-tenista);">{{ dados.total_voluntarios }}</div>
+                <div style="font-size: 0.9rem; color: var(--cor-verde-tenista);">Voluntários Ativos</div>
+            </div>
+            <div>
+                <div style="font-size: 2rem; font-weight: bold; color: var(--cor-verde-tenista);">{{ "{:,}".format(dados.total_horas) }}</div>
+                <div style="font-size: 0.9rem; color: var(--cor-verde-tenista);">Horas Doadas</div>
+            </div>
+            <div>
+                <div style="font-size: 2rem; font-weight: bold; color: var(--cor-verde-tenista);">R$ {{ "%.1f"|format(dados.economia_gerada / 1000000) }}M</div>
+                <div style="font-size: 0.9rem; color: var(--cor-verde-tenista);">Economia Gerada</div>
+            </div>
+            <div>
+                <div style="font-size: 2rem; font-weight: bold; color: var(--cor-verde-tenista);">{{ dados.satisfacao }}%</div>
+                <div style="font-size: 0.9rem; color: var(--cor-verde-tenista);">Satisfação</div>
+            </div>
+        </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px;">
+        <!-- Estatísticas Principais -->
+        <div class="card">
+            <div style="display: flex; align-items: center; margin-bottom: 24px;">
+                <span style="font-size: 1.5rem; margin-right: 12px;">📈</span>
+                <h2 style="color: var(--cor-verde-tenista); margin: 0;">Estatísticas Principais</h2>
+            </div>
+
+            <form method="POST">
+                <div class="form-group">
+                    <label class="form-label">Total de Voluntários Ativos</label>
+                    <input type="number" class="form-input" value="{{ dados.total_voluntarios }}" name="total_voluntarios">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Total de Horas Doadas</label>
+                    <input type="number" class="form-input" value="{{ dados.total_horas }}" name="total_horas">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Economia Gerada (R$)</label>
+                    <input type="number" class="form-input" value="{{ dados.economia_gerada }}" name="economia_gerada">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Taxa de Satisfação (%)</label>
+                    <input type="number" step="0.1" class="form-input" value="{{ dados.satisfacao }}" name="satisfacao">
+                </div>
+            </form>
+        </div>
+
+        <!-- Métricas de Impacto -->
+        <div class="card">
+            <div style="display: flex; align-items: center; margin-bottom: 24px;">
+                <span style="font-size: 1.5rem; margin-right: 12px;">👥</span>
+                <h2 style="color: var(--cor-verde-tenista); margin: 0;">Métricas de Impacto</h2>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Pacientes Atendidos</label>
+                <input type="number" class="form-input" value="8420" name="pacientes_atendidos">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Redução no Tempo de Permanência (%)</label>
+                <input type="number" class="form-input" value="18" name="reducao_tempo">
+            </div>
+
+            <!-- Upload de Relatórios -->
+            <div style="border: 2px dashed var(--cor-cinza-claro); border-radius: 8px; padding: 24px; text-align: center; margin-top: 16px;">
+                <div style="font-size: 2rem; margin-bottom: 8px;">📁</div>
+                <p style="color: var(--cor-cinza-texto); margin-bottom: 8px; font-size: 0.9rem;">
+                    Upload de relatórios complementares
+                </p>
+                <button class="btn btn-secondary">Selecionar arquivos</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Instruções -->
+    <div class="card" style="margin-top: 32px;">
+        <h2 style="color: var(--cor-verde-tenista); margin-bottom: 16px;">Instruções Importantes</h2>
+        
+        <div style="display: flex; flex-direction: column; gap: 16px; font-size: 0.9rem; color: var(--cor-cinza-texto);">
+            <div style="display: flex; align-items: start;">
+                <div style="width: 8px; height: 8px; background-color: var(--cor-verde-tenista); border-radius: 50%; margin-right: 12px; margin-top: 6px;"></div>
+                <p>
+                    <strong>Economia Gerada:</strong> Calculada com base no salário médio de profissionais 
+                    equivalentes multiplicado pelas horas de voluntariado.
+                </p>
+            </div>
+            
+            <div style="display: flex; align-items: start;">
+                <div style="width: 8px; height: 8px; background-color: var(--cor-verde-tenista); border-radius: 50%; margin-right: 12px; margin-top: 6px;"></div>
+                <p>
+                    <strong>Validação de Dados:</strong> Todos os dados são auditados trimestralmente. 
+                    Certifique-se de que as informações estão corretas antes de salvar.
+                </p>
+            </div>
+            
+            <div style="display: flex; align-items: start;">
+                <div style="width: 8px; height: 8px; background-color: var(--cor-verde-tenista); border-radius: 50%; margin-right: 12px; margin-top: 6px;"></div>
+                <p>
+                    <strong>Atualização Recomendada:</strong> Atualize os dados mensalmente para manter 
+                    a transparência em dia.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Log de Alterações -->
+    <div class="card" style="margin-top: 32px;">
+        <h2 style="color: var(--cor-verde-tenista); margin-bottom: 16px;">Últimas Alterações</h2>
+        
+        <div style="display: flex; flex-direction: column; gap: 12px; font-size: 0.9rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--cor-cinza-claro);">
+                <span style="color: var(--cor-cinza-texto);">Total de voluntários atualizado para 547</span>
+                <span style="color: #6b7280;">15/01/2025 - 09:30</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--cor-cinza-claro);">
+                <span style="color: var(--cor-cinza-texto);">Dados de dezembro 2024 inseridos</span>
+                <span style="color: #6b7280;">02/01/2025 - 14:15</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0;">
+                <span style="color: var(--cor-cinza-texto);">Taxa de satisfação atualizada</span>
+                <span style="color: #6b7280;">28/12/2024 - 16:45</span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

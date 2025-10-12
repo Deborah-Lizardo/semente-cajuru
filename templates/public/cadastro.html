@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}Cadastro de Voluntário - Hospital Cajuru{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/forms.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="form-container">
+        <div class="form-header">
+            <div class="form-icon"><i class="fa-solid fa-heart-circle-plus"></i></div>
+            <h1 class="form-title">Faça parte do nosso time</h1>
+            <p class="form-description">
+                Preencha o formulário abaixo para começar sua jornada como voluntário 
+                no Hospital Cajuru.
+            </p>
+        </div>
+        <form method="POST">
+            <div class="form-section">
+                <h2 class="form-section-title">Informações Pessoais</h2>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nome" class="form-label">Nome completo *</label>
+                        <input type="text" id="nome" name="nome" class="form-input" required 
+                               placeholder="Nome completo">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email" class="form-label">E-mail *</label>
+                        <input type="email" id="email" name="email" class="form-input" required
+                               placeholder="nome@exemplo.com">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="telefone" class="form-label">Telefone/WhatsApp *</label>
+                    <input type="tel" id="telefone" name="telefone" class="form-input" required 
+                           placeholder="(41) 99999-9999">
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2 class="form-section-title">Disponibilidade</h2>
+                <div class="form-group">
+                    <label for="disponibilidade" class="form-label">Quando você gostaria de contribuir? *</label>
+                    <select id="disponibilidade" name="disponibilidade" class="form-select" required>
+                        <option value="">Selecione uma opção</option>
+                        <option value="Manhãs durante a semana">Manhãs durante a semana</option>
+                        <option value="Tardes durante a semana">Tardes durante a semana</option>
+                        <option value="Fins de semana">Fins de semana</option>
+                        <option value="Apenas sábados">Apenas sábados</option>
+                        <option value="Apenas domingos">Apenas domingos</option>
+                        <option value="Flexível - qualquer horário">Flexível - qualquer horário</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-section">
+                <h2 class="form-section-title">Áreas de Interesse</h2>
+                
+                <div class="form-group">
+                    <label for="area_interesse" class="form-label">Em que área você gostaria de atuar? *</label>
+                    <select id="area_interesse" name="area_interesse" class="form-select" required>
+                      <option value="">Selecione uma área</option>
+                      <option value="Acompanhamento de pacientes">Acompanhamento de pacientes (internação, exames, alta)</option>
+                      <option value="Acolhimento e escuta solidária">Acolhimento e escuta solidária</option>
+                      <option value="Orientação a pacientes e familiares">Orientação a pacientes e familiares</option>
+                      <option value="Atividades com pacientes">Atividades com pacientes (histórias, brincadeiras, leitura)</option>
+                      <option value="Música e arte no hospital">Música e arte no hospital</option>
+                      <option value="Outros">Outros</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-note">
+                <h3 style="color: var(--cor-verde-tenista); margin-bottom: 12px;">Próximos passos após o cadastro:</h3>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="margin-bottom: 8px;"><i class="fa-regular fa-circle-check"></i> Análise do seu perfil pela equipe de coordenação</li>
+                    <li style="margin-bottom: 8px;"><i class="fa-regular fa-circle-check"></i> Entrevista inicial</li>
+                    <li style="margin-bottom: 8px;"><i class="fa-regular fa-circle-check"></i> Participação no treinamento de voluntários (Programa Acolher)</li>
+                </ul>
+            </div>
+
+            <!-- Botão de Envio -->
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Enviar Cadastro</button>
+                <p style="font-size: 0.9rem; color: var(--cor-cinza-texto); margin-top: 16px;">
+                    Ao enviar este formulário, você concorda com nossos termos de voluntariado.
+                </p>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+
+{% block title %}Gestão de Atividades - Admin{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Header -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px;">
+        <div>
+            <h1 style="font-size: 2.5rem; color: var(--cor-cinza-texto); margin-bottom: 8px;">
+                Gestão de Atividades
+            </h1>
+            <p style="color: var(--cor-cinza-texto);">
+                Crie, edite e gerencie todas as atividades do programa
+            </p>
+        </div>
+        <button class="btn btn-primary">➕ Nova Atividade</button>
+    </div>
+
+    <!-- Estatísticas -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 32px;">
+        <div class="card" style="text-align: center;">
+            <div style="background-color: #dbeafe; width: 50px; height: 50px; border-radius: 50%; margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">📅</div>
+            <div style="font-size: 2rem; font-weight: bold; color: var(--cor-cinza-texto);">{{ atividades|selectattr('status', 'equalto', 'Agendada')|list|length }}</div>
+            <div style="font-size: 0.9rem; color: var(--cor-cinza-texto);">Agendadas</div>
+        </div>
+        
+        <div class="card" style="text-align: center;">
+            <div style="background-color: var(--cor-verde-claro); width: 50px; height: 50px; border-radius: 50%; margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">⏰</div>
+            <div style="font-size: 2rem; font-weight: bold; color: var(--cor-cinza-texto);">0</div>
+            <div style="font-size: 0.9rem; color: var(--cor-cinza-texto);">Em Andamento</div>
+        </div>
+        
+        <div class="card" style="text-align: center;">
+            <div style="background-color: var(--cor-cinza-claro); width: 50px; height: 50px; border-radius: 50%; margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">✅</div>
+            <div style="font-size: 2rem; font-weight: bold; color: var(--cor-cinza-texto);">0</div>
+            <div style="font-size: 0.9rem; color: var(--cor-cinza-texto);">Concluídas</div>
+        </div>
+        
+        <div class="card" style="text-align: center;">
+            <div style="background-color: #f3e8ff; width: 50px; height: 50px; border-radius: 50%; margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">👥</div>
+            <div style="font-size: 2rem; font-weight: bold; color: var(--cor-cinza-texto);">{{ atividades[0].voluntarios_inscritos if atividades else 0 }}</div>
+            <div style="font-size: 0.9rem; color: var(--cor-cinza-texto);">Voluntários Alocados</div>
+        </div>
+    </div>
+
+    <!-- Filtros -->
+    <div class="card" style="margin-bottom: 32px;">
+        <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 16px;">
+            <input type="text" placeholder="Buscar atividades..." class="form-input">
+            <select class="form-select">
+                <option>Todos os Status</option>
+                <option>Agendada</option>
+                <option>Em Andamento</option>
+                <option>Concluída</option>
+            </select>
+            <select class="form-select">
+                <option>Todas as Áreas</option>
+                <option>Acompanhamento</option>
+                <option>Recreação</option>
+                <option>Apoio Familiar</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Lista de Atividades -->
+    <div style="display: flex; flex-direction: column; gap: 24px;">
+        {% for atividade in atividades %}
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 16px;">
+                <div style="flex: 1;">
+                    <div style="display: flex; align-items: center; margin-bottom: 8px;">
+                        <h3 style="color: var(--cor-cinza-texto); margin: 0 16px 0 0;">{{ atividade.titulo }}</h3>
+                        <span style="background-color: #dbeafe; color: #1e40af; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem;">
+                            {{ atividade.status }}
+                        </span>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 16px; font-size: 0.9rem; color: var(--cor-cinza-texto);">
+                        <div style="display: flex; align-items: center;">
+                            <span style="margin-right: 8px;">📅</span>
+                            {{ atividade.data }}
+                        </div>
+                        <div style="display: flex; align-items: center;">
+                            <span style="margin-right: 8px;">⏰</span>
+                            {{ atividade.horario }}
+                        </div>
+                        <div style="display: flex; align-items: center;">
+                            <span style="margin-right: 8px;">📍</span>
+                            {{ atividade.local }}
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 8px;">
+                    <button style="padding: 6px 12px; background-color: #3b82f6; color: white; border-radius: 6px; font-size: 0.8rem;">👁️ Ver</button>
+                    <button style="padding: 6px 12px; background-color: var(--cor-verde-tenista); color: white; border-radius: 6px; font-size: 0.8rem;">✏️ Editar</button>
+                    <button style="padding: 6px 12px; background-color: var(--cor-erro); color: white; border-radius: 6px; font-size: 0.8rem;">🗑️ Excluir</button>
+                </div>
+            </div>
+
+            <div style="border-top: 1px solid var(--cor-cinza-claro); padding-top: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+                <div>
+                    <p style="font-size: 0.9rem; color: var(--cor-cinza-texto); margin-bottom: 4px;">Voluntários:</p>
+                    <div style="display: flex; align-items: center;">
+                        <span style="margin-right: 4px;">👥</span>
+                        <span style="font-weight: 600;">{{ atividade.voluntarios_inscritos }}/{{ atividade.voluntarios_necessarios }}</span>
+                        {% if atividade.voluntarios_inscritos < atividade.voluntarios_necessarios %}
+                        <span style="margin-left: 8px; font-size: 0.8rem; color: var(--cor-erro);">(Precisa de mais voluntários)</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+
+        {% if not atividades %}
+        <div style="text-align: center; padding: 60px; color: var(--cor-cinza-texto);">
+            <div style="font-size: 3rem; margin-bottom: 16px;">📅</div>
+            <h3 style="margin-bottom: 8px;">Nenhuma atividade encontrada</h3>
+            <p>Crie uma nova atividade para começar.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
