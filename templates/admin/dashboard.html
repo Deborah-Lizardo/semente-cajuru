@@ -7,7 +7,6 @@
 {% endblock %}
 
 {% block content %}
-<!-- Header do Dashboard -->
 <div class="dashboard-header">
     <div class="container">
         <h1 class="dashboard-title">Dashboard Administrativo</h1>
@@ -18,7 +17,6 @@
 </div>
 
 <div class="container">
-    <!-- Cards de Estatísticas -->
     <div class="stats-cards">
         <div class="stat-card">
             <div class="stat-card-icon blue">👥</div>
@@ -44,10 +42,7 @@
             <div class="stat-card-label">Taxa de Satisfação</div>
         </div>
     </div>
-
-    <!-- Conteúdo Principal -->
     <div class="dashboard-content">
-        <!-- Painel Principal -->
         <div class="main-panel">
             <h2 class="panel-title">Atividades Recentes</h2>
             
@@ -73,10 +68,7 @@
                 </div>
             </div>
         </div>
-
-        <!-- Painel Lateral -->
         <div class="side-panel">
-            <!-- Ações Rápidas -->
             <div class="quick-actions">
                 <h3 class="panel-title">Ações Rápidas</h3>
                 <a href="{{ url_for('admin.gestao_atividades') }}" class="btn btn-primary">Criar Nova Atividade</a>
@@ -84,7 +76,6 @@
                 <button class="btn btn-secondary">Enviar Comunicado</button>
             </div>
 
-            <!-- Resumo por Área -->
             <div class="card">
                 <h3 class="panel-title">Voluntários por Área</h3>
                 <div style="display: flex; flex-direction: column; gap: 12px;">
@@ -110,8 +101,6 @@
                     </div>
                 </div>
             </div>
-
-            <!-- Status do Sistema -->
             <div style="background-color: var(--cor-verde-claro); border: 1px solid var(--cor-verde-tenista); padding: 16px; border-radius: 12px;">
                 <div style="display: flex; align-items: center; margin-bottom: 8px;">
                     <span style="font-size: 1.2rem; margin-right: 8px;">✅</span>

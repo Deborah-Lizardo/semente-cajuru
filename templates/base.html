@@ -16,8 +16,8 @@
         <div class="container">
             <div class="header-content">
                 <a href="{{ url_for('public.home') }}" class="logo">
-                  <img src="../static/images/logo.svg" alt="Projeto Semente Cajuru" class="logo-icon" />
-                  Projeto Semente Cajuru
+                <img src="../static/images/logo.svg" alt="Projeto Semente Cajuru" class="logo-icon" />
+                Projeto Semente Cajuru
                 </a>
                 <nav class="nav-menu">
                     {% if session.usuario_logado %}
@@ -42,7 +42,6 @@
             </div>
         </div>
     </header>
-
     <main class="main-content">
         {% with messages = get_flashed_messages(with_categories=true) %}
             {% if messages %}
@@ -58,7 +57,6 @@
         
         {% block content %}{% endblock %}
     </main>
-
     <footer class="footer">
         <div class="container">
             <div class="footer-content">

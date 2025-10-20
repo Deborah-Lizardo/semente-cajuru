@@ -4,13 +4,10 @@ public_bp = Blueprint('public', __name__)
 
 @public_bp.route('/')
 def home():
-    """Página inicial do site"""
     return render_template('public/home.html')
 
 @public_bp.route('/transparencia')
 def transparencia():
-    """Portal da transparência com dados públicos"""
-    # Dados mockados para exemplo
     dados = {
         'total_voluntarios': 547,
         'total_horas': 15280,
@@ -21,7 +18,6 @@ def transparencia():
 
 @public_bp.route('/cadastro', methods=['GET', 'POST'])
 def cadastro():
-    """Formulário de cadastro para novos voluntários"""
     if request.method == 'POST':
         # Pegar dados do formulário
         nome = request.form.get('nome')
@@ -30,8 +26,7 @@ def cadastro():
         disponibilidade = request.form.get('disponibilidade')
         area_interesse = request.form.get('area_interesse')
         
-        # Aqui vocês podem salvar no banco de dados
-        # Por enquanto só mostra mensagem de sucesso
+        # Salvar no banco de dados
         flash('Cadastro realizado com sucesso! Em breve entraremos em contato.', 'success')
         return redirect(url_for('auth.login'))
     

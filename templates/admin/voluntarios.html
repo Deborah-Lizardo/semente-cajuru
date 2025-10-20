@@ -1,120 +1,111 @@
 {% extends "base.html" %}
-
 {% block title %}Gestão de Voluntários - Admin{% endblock %}
-
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/volunteer.css') }}">
+{% endblock %}
 {% block content %}
-<div class="container">
-    <!-- Header -->
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px;">
-        <div>
-            <h1 style="font-size: 2.5rem; color: var(--cor-cinza-texto); margin-bottom: 8px;">
-                Gestão de Voluntários
-            </h1>
-            <p style="color: var(--cor-cinza-texto);">
-                Gerencie todos os voluntários do programa hospitalar
-            </p>
+    <div class="volunteer-container">
+        <div class="page-header">
+            <div>
+                <h1>Gestão de Voluntários</h1>
+                <p>Gerencie todos os voluntários do programa</p>
+            </div>
         </div>
-    </div>
 
-    <!-- Estatísticas -->
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 32px;">
-        <div class="card" style="text-align: center;">
-            <div style="background-color: #dbeafe; width: 50px; height: 50px; border-radius: 50%; margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">👥</div>
-            <div style="font-size: 2rem; font-weight: bold; color: var(--cor-cinza-texto);">{{ voluntarios|length }}</div>
-            <div style="font-size: 0.9rem; color: var(--cor-cinza-texto);">Total de Voluntários</div>
+        <div class="volunteer-cards-grid">
+            <div class="card center">
+                <div class="card-icon icon-total"><i class="fa-solid fa-users"></i></div>
+                <div class="card-number">{{ voluntarios|length }}</div>
+                <div class="card-label">Total de Voluntários</div>
+            </div>
+            
+            <div class="card center">
+                <div class="card-icon icon-ativo"><i class="fa-regular fa-handshake"></i></div>
+                <div class="card-number">{{ voluntarios|selectattr('status', 'equalto', 'Ativo')|list|length }}</div>
+                <div class="card-label">Voluntários Ativos</div>
+            </div>
+            
+            <div class="card center">
+                <div class="card-icon icon-pendente"><i class="fa-solid fa-business-time"></i></div>
+                <div class="card-number">0</div>
+                <div class="card-label">Aguardando Aprovação</div>
+            </div>
         </div>
-        
-        <div class="card" style="text-align: center;">
-            <div style="background-color: var(--cor-verde-claro); width: 50px; height: 50px; border-radius: 50%; margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">✅</div>
-            <div style="font-size: 2rem; font-weight: bold; color: var(--cor-cinza-texto);">{{ voluntarios|selectattr('status', 'equalto', 'Ativo')|list|length }}</div>
-            <div style="font-size: 0.9rem; color: var(--cor-cinza-texto);">Voluntários Ativos</div>
-        </div>
-        
-        <div class="card" style="text-align: center;">
-            <div style="background-color: #fef3c7; width: 50px; height: 50px; border-radius: 50%; margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">⏳</div>
-            <div style="font-size: 2rem; font-weight: bold; color: var(--cor-cinza-texto);">0</div>
-            <div style="font-size: 0.9rem; color: var(--cor-cinza-texto);">Aguardando Aprovação</div>
-        </div>
-    </div>
 
-    <!-- Filtros -->
-    <div class="card" style="margin-bottom: 32px;">
-        <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 16px;">
-            <input type="text" placeholder="Buscar por nome ou email..." class="form-input">
-            <select class="form-select">
-                <option>Todos os Status</option>
-                <option>Ativo</option>
-                <option>Inativo</option>
-                <option>Pendente</option>
-            </select>
-            <select class="form-select">
-                <option>Todas as Áreas</option>
-                <option>Acompanhamento</option>
-                <option>Recreação</option>
-                <option>Apoio Familiar</option>
-            </select>
+        <div class="card filtros">
+            <div>
+                <input type="text" placeholder="Buscar por nome" class="form-input">
+                <select class="form-select">
+                    <option>Todos os Status</option>
+                    <option>Ativo</option>
+                    <option>Inativo</option>
+                    <option>Pendente</option>
+                </select>
+                <select class="form-select">
+                        <option value="">Selecione uma área</option>
+                        <option value="Acompanhamento de pacientes">Acompanhamento de pacientes</option>
+                        <option value="Acolhimento e escuta solidária">Acolhimento e escuta solidária</option>
+                        <option value="Orientação a pacientes e familiares">Orientação a pacientes e familiares</option>
+                        <option value="Atividades com pacientes">Atividades com pacientes</option>
+                        <option value="Música e arte no hospital">Música e arte no hospital</option>
+                </select>
+            </div>
         </div>
-    </div>
 
-    <!-- Tabela de Voluntários -->
-    <div class="card">
-        <div style="overflow-x: auto;">
-            <table style="width: 100%; border-collapse: collapse;">
-                <thead>
-                    <tr style="background-color: var(--cor-bege-claro);">
-                        <th style="padding: 12px; text-align: left; font-weight: 600; color: var(--cor-cinza-texto);">Voluntário</th>
-                        <th style="padding: 12px; text-align: left; font-weight: 600; color: var(--cor-cinza-texto);">Contato</th>
-                        <th style="padding: 12px; text-align: left; font-weight: 600; color: var(--cor-cinza-texto);">Área</th>
-                        <th style="padding: 12px; text-align: left; font-weight: 600; color: var(--cor-cinza-texto);">Status</th>
-                        <th style="padding: 12px; text-align: left; font-weight: 600; color: var(--cor-cinza-texto);">Horas</th>
-                        <th style="padding: 12px; text-align: left; font-weight: 600; color: var(--cor-cinza-texto);">Ações</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for voluntario in voluntarios %}
-                    <tr style="border-bottom: 1px solid var(--cor-cinza-claro);">
-                        <td style="padding: 12px;">
-                            <div style="display: flex; align-items: center;">
-                                <div style="background-color: var(--cor-verde-claro); width: 40px; height: 40px; border-radius: 50%; margin-right: 12px; display: flex; align-items: center; justify-content: center; font-size: 1rem;">👤</div>
-                                <div>
-                                    <div style="font-weight: 600; color: var(--cor-cinza-texto);">{{ voluntario.nome }}</div>
-                                    <div style="font-size: 0.9rem; color: #6b7280;">ID: {{ voluntario.id }}</div>
+        <div class="card tabela">
+            <div style="overflow-x: auto;">
+                <table class="volunteer-table">
+                    <thead>
+                        <tr>
+                            <th>Voluntário</th>
+                            <th>Contato</th>
+                            <th>Área</th>
+                            <th>Status</th>
+                            <th>Horas</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for voluntario in voluntarios %}
+                        <tr>
+                            <td>
+                                <div class="voluntario-info">
+                                    <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                                    <div>
+                                        <div class="nome">{{ voluntario.nome }}</div>
+                                        <div class="id">ID: {{ voluntario.id }}</div>
+                                    </div>
                                 </div>
-                            </div>
-                        </td>
-                        <td style="padding: 12px;">
-                            <div style="font-size: 0.9rem; color: var(--cor-cinza-texto);">
-                                <div style="margin-bottom: 4px;">📧 {{ voluntario.email }}</div>
-                                <div>📞 {{ voluntario.telefone }}</div>
-                            </div>
-                        </td>
-                        <td style="padding: 12px;">
-                            <span style="background-color: #dbeafe; color: #1e40af; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem;">
-                                {{ voluntario.area }}
-                            </span>
-                        </td>
-                        <td style="padding: 12px;">
-                            <span style="background-color: {{ 'var(--cor-verde-claro)' if voluntario.status == 'Ativo' else '#fef2f2' }}; color: {{ 'var(--cor-verde-tenista)' if voluntario.status == 'Ativo' else 'var(--cor-erro)' }}; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem;">
-                                {{ voluntario.status }}
-                            </span>
-                        </td>
-                        <td style="padding: 12px;">
-                            <div style="display: flex; align-items: center;">
-                                <span style="margin-right: 4px;">⏰</span>
-                                <span style="font-weight: 600;">{{ voluntario.horas_total }}h</span>
-                            </div>
-                        </td>
-                        <td style="padding: 12px;">
-                            <div style="display: flex; gap: 8px;">
-                                <button style="padding: 6px 12px; background-color: var(--cor-verde-tenista); color: white; border-radius: 6px; font-size: 0.8rem;">Ver</button>
-                                <button style="padding: 6px 12px; background-color: #3b82f6; color: white; border-radius: 6px; font-size: 0.8rem;">Editar</button>
-                            </div>
-                        </td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
+                            </td>
+                            <td class="contato">
+                                <div><i class="fa-solid fa-at"></i> {{ voluntario.email }}</div>
+                                <div><i class="fa-solid fa-phone"></i> {{ voluntario.telefone }}</div>
+                            </td>
+                            <td>
+                                <span class="badge-area">{{ voluntario.area }}</span>
+                            </td>
+                            <td>
+                                <span class="badge-status {% if voluntario.status == 'Ativo' %}ativo{% else %}inativo{% endif %}">
+                                    {{ voluntario.status }}
+                                </span>
+                            </td>
+                            <td>
+                                <div class="horas">
+                                    <span><i class="fa-solid fa-clock"></i></span>
+                                    <span>{{ voluntario.horas_total }}h</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="acoes">
+                                    <button class="btn ver">Ver</button>
+                                    <button class="btn editar">Editar</button>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
         </div>
     </div>
-</div>
 {% endblock %}

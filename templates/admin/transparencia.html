@@ -1,14 +1,10 @@
 {% extends "base.html" %}
-
 {% block title %}Gestão da Transparência - Admin{% endblock %}
-
 {% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/pages/forms.css') }}">
 {% endblock %}
-
 {% block content %}
 <div class="container">
-    <!-- Header -->
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px;">
         <div>
             <h1 style="font-size: 2.5rem; color: var(--cor-cinza-texto); margin-bottom: 8px;">
@@ -21,7 +17,6 @@
         <button class="btn btn-primary">💾 Salvar Alterações</button>
     </div>
 
-    <!-- Visualização Rápida -->
     <div style="background: linear-gradient(135deg, var(--cor-verde-claro) 0%, #dcfce7 100%); padding: 24px; border-radius: 12px; margin-bottom: 32px; border: 1px solid var(--cor-verde-tenista);">
         <div style="display: flex; align-items: center; margin-bottom: 16px;">
             <span style="font-size: 1.5rem; margin-right: 12px;">📊</span>
@@ -48,7 +43,6 @@
     </div>
 
     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px;">
-        <!-- Estatísticas Principais -->
         <div class="card">
             <div style="display: flex; align-items: center; margin-bottom: 24px;">
                 <span style="font-size: 1.5rem; margin-right: 12px;">📈</span>
@@ -77,8 +71,6 @@
                 </div>
             </form>
         </div>
-
-        <!-- Métricas de Impacto -->
         <div class="card">
             <div style="display: flex; align-items: center; margin-bottom: 24px;">
                 <span style="font-size: 1.5rem; margin-right: 12px;">👥</span>
@@ -94,8 +86,6 @@
                 <label class="form-label">Redução no Tempo de Permanência (%)</label>
                 <input type="number" class="form-input" value="18" name="reducao_tempo">
             </div>
-
-            <!-- Upload de Relatórios -->
             <div style="border: 2px dashed var(--cor-cinza-claro); border-radius: 8px; padding: 24px; text-align: center; margin-top: 16px;">
                 <div style="font-size: 2rem; margin-bottom: 8px;">📁</div>
                 <p style="color: var(--cor-cinza-texto); margin-bottom: 8px; font-size: 0.9rem;">
@@ -106,7 +96,6 @@
         </div>
     </div>
 
-    <!-- Instruções -->
     <div class="card" style="margin-top: 32px;">
         <h2 style="color: var(--cor-verde-tenista); margin-bottom: 16px;">Instruções Importantes</h2>
         
@@ -136,8 +125,6 @@
             </div>
         </div>
     </div>
-
-    <!-- Log de Alterações -->
     <div class="card" style="margin-top: 32px;">
         <h2 style="color: var(--cor-verde-tenista); margin-bottom: 16px;">Últimas Alterações</h2>
         

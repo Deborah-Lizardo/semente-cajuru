@@ -3,19 +3,16 @@ from flask import Blueprint, render_template, session, redirect, url_for, reques
 admin_bp = Blueprint('admin', __name__)
 
 def verificar_login_admin():
-    """Verificar se usuário está logado como admin"""
     if not session.get('usuario_logado') or session.get('tipo') != 'admin':
         return redirect(url_for('auth.login'))
     return None
 
 @admin_bp.route('/dashboard')
 def dashboard():
-    """Dashboard do administrador"""
     redirect_response = verificar_login_admin()
     if redirect_response:
         return redirect_response
     
-    # Dados mockados para o dashboard admin
     estatisticas = {
         'total_voluntarios': 547,
         'voluntarios_ativos': 489,
@@ -28,12 +25,9 @@ def dashboard():
 
 @admin_bp.route('/voluntarios')
 def gestao_voluntarios():
-    """Gestão de voluntários"""
     redirect_response = verificar_login_admin()
     if redirect_response:
         return redirect_response
-    
-    # Lista mockada de voluntários
     voluntarios = [
         {
             'id': 1,
@@ -52,6 +46,96 @@ def gestao_voluntarios():
             'area': 'Recreação',
             'status': 'Ativo',
             'horas_total': 89
+        },
+        {
+            'id': 3,
+            'nome': 'Lena Müller',
+            'email': 'lena.mueller@email.com',
+            'telefone': '(41) 99999-3333',
+            'area': 'Acompanhamento de pacientes',
+            'status': 'Ativo',
+            'horas_total': 120
+        },
+        {
+            'id': 4,
+            'nome': 'Maximilian Schmidt',
+            'email': 'maximilian.schmidt@email.com',
+            'telefone': '(41) 99999-4444',
+            'area': 'Acolhimento e escuta solidária',
+            'status': 'Pendente',
+            'horas_total': 15
+        },
+        {
+            'id': 5,
+            'nome': 'Anna Becker',
+            'email': 'anna.becker@email.com',
+            'telefone': '(41) 99999-5555',
+            'area': 'Orientação a pacientes e familiares',
+            'status': 'Inativo',
+            'horas_total': 40
+        },
+        {
+            'id': 6,
+            'nome': 'Felix Wagner',
+            'email': 'felix.wagner@email.com',
+            'telefone': '(41) 99999-6666',
+            'area': 'Atividades com pacientes',
+            'status': 'Ativo',
+            'horas_total': 90
+        },
+        {
+            'id': 7,
+            'nome': 'Sophie Fischer',
+            'email': 'sophie.fischer@email.com',
+            'telefone': '(41) 99999-7777',
+            'area': 'Música e arte no hospital',
+            'status': 'Pendente',
+            'horas_total': 5
+        },
+        {
+            'id': 8,
+            'nome': 'Paul Weber',
+            'email': 'paul.weber@email.com',
+            'telefone': '(41) 99999-8888',
+            'area': 'Acompanhamento de pacientes',
+            'status': 'Inativo',
+            'horas_total': 60
+        },
+        {
+            'id': 9,
+            'nome': 'Mia Hoffmann',
+            'email': 'mia.hoffmann@email.com',
+            'telefone': '(41) 99999-9999',
+            'area': 'Atividades com pacientes',
+            'status': 'Ativo',
+            'horas_total': 110
+        },
+        {
+            'id': 10,
+            'nome': 'Jonas Schäfer',
+            'email': 'jonas.schaefer@email.com',
+            'telefone': '(41) 99999-1010',
+            'area': 'Orientação a pacientes e familiares',
+            'status': 'Ativo',
+            'horas_total': 80
+        },
+        {
+            'id': 11,
+            'nome': 'Laura Braun',
+            'email': 'laura.braun@email.com',
+            'telefone': '(41) 99999-1112',
+            'area': 'Acolhimento e escuta solidária',
+            'status': 'Inativo',
+            'horas_total': 30
+        },
+        {
+            'id': 12,
+            'nome': 'Niklas Koch',
+            'email': 'niklas.koch@email.com',
+            'telefone': '(41) 99999-1314',
+            'area': 'Música e arte no hospital',
+            'status': 'Pendente',
+            'horas_total': 10
         }
     ]
     
@@ -59,7 +143,6 @@ def gestao_voluntarios():
 
 @admin_bp.route('/atividades')
 def gestao_atividades():
-    """Gestão de atividades"""
     redirect_response = verificar_login_admin()
     if redirect_response:
         return redirect_response
@@ -82,17 +165,14 @@ def gestao_atividades():
 
 @admin_bp.route('/transparencia', methods=['GET', 'POST'])
 def admin_transparencia():
-    """Gestão do portal da transparência"""
     redirect_response = verificar_login_admin()
     if redirect_response:
         return redirect_response
     
     if request.method == 'POST':
-        # Atualizar dados da transparência
         flash('Dados da transparência atualizados com sucesso!', 'success')
         return redirect(url_for('admin.admin_transparencia'))
-    
-    # Dados atuais da transparência
+
     dados_transparencia = {
         'total_voluntarios': 547,
         'total_horas': 15280,

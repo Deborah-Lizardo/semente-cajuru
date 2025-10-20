@@ -2,7 +2,6 @@ from flask import Blueprint, render_template, request, redirect, url_for, sessio
 
 auth_bp = Blueprint('auth', __name__)
 
-# Usuários mockados para teste
 usuarios_teste = {
     'voluntario@exemplo.com': {
         'senha': '123456',
@@ -18,7 +17,6 @@ usuarios_teste = {
 
 @auth_bp.route('/login', methods=['GET', 'POST'])
 def login():
-    """Página de login"""
     if request.method == 'POST':
         email = request.form.get('email')
         senha = request.form.get('senha')
@@ -31,7 +29,6 @@ def login():
             session['nome'] = usuarios_teste[email]['nome']
             session['tipo'] = usuarios_teste[email]['tipo']
             
-            # Redirecionar baseado no tipo de usuário
             if usuarios_teste[email]['tipo'] == 'admin':
                 return redirect(url_for('admin.dashboard'))
             else:
@@ -43,7 +40,6 @@ def login():
 
 @auth_bp.route('/logout')
 def logout():
-    """Fazer logout"""
     session.clear()
     flash('Logout realizado com sucesso!', 'success')
     return redirect(url_for('public.home'))
