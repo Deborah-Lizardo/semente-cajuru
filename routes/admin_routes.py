@@ -146,8 +146,7 @@ def gestao_atividades():
     redirect_response = verificar_login_admin()
     if redirect_response:
         return redirect_response
-    
-    # Lista mockada de atividades
+
     atividades = [
         {
             'id': 1,

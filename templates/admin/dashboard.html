@@ -9,9 +9,9 @@
 {% block content %}
 <div class="dashboard-header">
     <div class="container">
-        <h1 class="dashboard-title">Dashboard Administrativo</h1>
+        <h1 class="dashboard-title">Visão Geral do Programa</h1>
         <p class="dashboard-subtitle">
-            Visão geral do programa de voluntariado do Hospital Cajuru
+            Controle e veja as estatísticas do programa de voluntariado
         </p>
     </div>
 </div>
@@ -19,25 +19,25 @@
 <div class="container">
     <div class="stats-cards">
         <div class="stat-card">
-            <div class="stat-card-icon blue">👥</div>
+            <div class="stat-card-icon blue"><i class="fa-solid fa-users-line"></i></div>
             <div class="stat-card-number">{{ stats.total_voluntarios }}</div>
             <div class="stat-card-label">Voluntários Ativos</div>
         </div>
         
         <div class="stat-card">
-            <div class="stat-card-icon green">⏰</div>
+            <div class="stat-card-icon green"><i class="fa-solid fa-clock"></i></div>
             <div class="stat-card-number">{{ "{:,}".format(stats.horas_mes) }}</div>
             <div class="stat-card-label">Horas este mês</div>
         </div>
         
         <div class="stat-card">
-            <div class="stat-card-icon purple">📅</div>
+            <div class="stat-card-icon purple"><i class="fa-regular fa-calendar-days"></i></div>
             <div class="stat-card-number">{{ stats.atividades_mes }}</div>
             <div class="stat-card-label">Atividades este mês</div>
         </div>
         
         <div class="stat-card">
-            <div class="stat-card-icon orange">⭐</div>
+            <div class="stat-card-icon orange"><i class="fa-regular fa-thumbs-up"></i></div>
             <div class="stat-card-number">{{ stats.satisfacao }}%</div>
             <div class="stat-card-label">Taxa de Satisfação</div>
         </div>
@@ -49,22 +49,22 @@
             <div style="display: flex; flex-direction: column; gap: 16px;">
                 <div class="activity-item">
                     <div class="activity-title">3 novos voluntários se cadastraram hoje</div>
-                    <div class="activity-details">👥 2 horas atrás</div>
+                    <div class="activity-details"><i class="fa-regular fa-bell"></i> 2 horas atrás</div>
                 </div>
                 
                 <div class="activity-item">
                     <div class="activity-title">Recreação Infantil concluída com sucesso</div>
-                    <div class="activity-details">✅ 4 horas atrás</div>
+                    <div class="activity-details"><i class="fa-regular fa-bell"></i> 4 horas atrás</div>
                 </div>
                 
                 <div class="activity-item">
                     <div class="activity-title">Meta mensal de horas atingida!</div>
-                    <div class="activity-details">🏆 6 horas atrás</div>
+                    <div class="activity-details"><i class="fa-regular fa-bell"></i> 6 horas atrás</div>
                 </div>
                 
                 <div class="activity-item">
                     <div class="activity-title">2 voluntários reportaram problemas de acesso</div>
-                    <div class="activity-details">⚠️ 1 dia atrás</div>
+                    <div class="activity-details"><i class="fa-regular fa-bell"></i> 1 dia atrás</div>
                 </div>
             </div>
         </div>
@@ -80,19 +80,19 @@
                 <h3 class="panel-title">Voluntários por Área</h3>
                 <div style="display: flex; flex-direction: column; gap: 12px;">
                     <div style="display: flex; justify-content: space-between;">
-                        <span style="color: var(--cor-cinza-texto); font-size: 0.9rem;">Acompanhamento</span>
+                        <span style="color: var(--cor-cinza-texto); font-size: 0.9rem;"> <i class="fa-solid fa-hand-holding-heart"></i> Acompanhamento</span>
                         <span style="font-weight: 600;">180</span>
                     </div>
                     <div style="display: flex; justify-content: space-between;">
-                        <span style="color: var(--cor-cinza-texto); font-size: 0.9rem;">Recreação</span>
+                        <span style="color: var(--cor-cinza-texto); font-size: 0.9rem;"><i class="fa-solid fa-puzzle-piece"></i> Recreação</span>
                         <span style="font-weight: 600;">120</span>
                     </div>
                     <div style="display: flex; justify-content: space-between;">
-                        <span style="color: var(--cor-cinza-texto); font-size: 0.9rem;">Apoio Familiar</span>
+                        <span style="color: var(--cor-cinza-texto); font-size: 0.9rem;"><i class="fa-solid fa-children"></i> Apoio Familiar</span>
                         <span style="font-weight: 600;">95</span>
                     </div>
                     <div style="display: flex; justify-content: space-between;">
-                        <span style="color: var(--cor-cinza-texto); font-size: 0.9rem;">Administrativo</span>
+                        <span style="color: var(--cor-cinza-texto); font-size: 0.9rem;"><i class="fa-solid fa-box-archive"></i> Administrativo</span>
                         <span style="font-weight: 600;">85</span>
                     </div>
                     <div style="display: flex; justify-content: space-between;">
@@ -103,8 +103,8 @@
             </div>
             <div style="background-color: var(--cor-verde-claro); border: 1px solid var(--cor-verde-tenista); padding: 16px; border-radius: 12px;">
                 <div style="display: flex; align-items: center; margin-bottom: 8px;">
-                    <span style="font-size: 1.2rem; margin-right: 8px;">✅</span>
-                    <h3 style="color: var(--cor-verde-tenista); margin: 0;">Sistema Operacional</h3>
+                    <span style="font-size: 1.2rem; margin-right: 8px; color: var( --cor-verde-tenista);"><i class="fa-solid fa-rotate-right"></i></span>
+                    <h3 style="color: var(--cor-verde-tenista); margin: 0;">Atualização do Sistema</h3>
                 </div>
                 <p style="color: var(--cor-verde-tenista); font-size: 0.9rem;">
                     Todos os sistemas estão funcionando normalmente. 

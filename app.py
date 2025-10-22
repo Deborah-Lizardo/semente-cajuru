@@ -7,7 +7,6 @@ from routes.public_routes import public_bp
 app = Flask(__name__)
 app.secret_key = '***REMOVIDO***'
 
-# Registrar as rotas
 app.register_blueprint(public_bp)
 app.register_blueprint(auth_bp, url_prefix='/auth')
 app.register_blueprint(volunteer_bp, url_prefix='/voluntario')

@@ -17,13 +17,13 @@
 .page-header h1 {
     font-size: 2.0rem;
     margin-bottom: 8px;
-    color: var(--cor-verde-tenista);
+    color: var(--cor-cinza-texto);
 }
 
 .page-header p {
     text-align: center;
-    font-size: 1.0rem;
-    color: var(--cor-verde-tenista);
+    font-size: 1.1rem;
+    color: var(--cor-cinza-texto);
 }
 
 .volunteer-cards-grid {
@@ -45,8 +45,8 @@
 }
 
 .card-icon {
-    width: 100px;
-    height: 100px;
+    width: 90px;
+    height: 90px;
     border-radius: 50%;
     margin: 0 auto 12px;
     display: flex;
@@ -208,5 +208,5 @@
 }
 
 .btn.editar {
-    background-color: #3b82f6;
+    background-color: #A4036F;
 }

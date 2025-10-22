@@ -1,0 +1,86 @@
+.transparencia-page {
+    --cor-verde-tenista: #22c55e;
+    --cor-verde-claro: #bbf7d0;
+    --cor-cinza-claro: #e5e7eb;
+    --cor-cinza-texto: #374151;
+
+    background-color: #f9fafb;
+    font-family: 'Segoe UI', sans-serif;
+    padding: 32px;
+}
+
+.transparencia-page .btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.transparencia-page .btn-primary {
+    background-color: var(--cor-verde-tenista);
+    color: white;
+}
+
+.transparencia-page .btn-secondary {
+    background-color: var(--cor-cinza-claro);
+    color: #374151;
+}
+
+.transparencia-page .card {
+    background-color: white;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.transparencia-page .form-group {
+    margin-bottom: 16px;
+}
+
+.transparencia-page .form-label {
+    display: block;
+    font-weight: 600;
+    color: var(--cor-cinza-texto);
+    margin-bottom: 6px;
+}
+
+.transparencia-page .form-input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--cor-cinza-claro);
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+
+.transparencia-page h1,
+.transparencia-page h2 {
+    font-weight: 700;
+}
+
+.transparencia-page h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--cor-cinza-texto);
+}
+
+.transparencia-page h2 {
+    font-size: 1.3rem;
+    margin-bottom: 0.75rem;
+    color: var(--cor-verde-tenista);
+}
+
+.transparencia-page .upload-box {
+    border: 2px dashed var(--cor-cinza-claro);
+    border-radius: 8px;
+    padding: 24px;
+    text-align: center;
+    margin-top: 16px;
+    color: var(--cor-cinza-texto);
+}
+
+.transparencia-page .change-log {
+    font

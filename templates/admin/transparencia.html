@@ -1,10 +1,11 @@
 {% extends "base.html" %}
 {% block title %}Gestão da Transparência - Admin{% endblock %}
 {% block extra_css %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/forms.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/transparencia.css') }}">
 {% endblock %}
+
 {% block content %}
-<div class="container">
+<div class="container transparencia-page">
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px;">
         <div>
             <h1 style="font-size: 2.5rem; color: var(--cor-cinza-texto); margin-bottom: 8px;">
@@ -14,30 +15,29 @@
                 Atualize os dados que serão exibidos no portal público
             </p>
         </div>
-        <button class="btn btn-primary">💾 Salvar Alterações</button>
+        <button class="btn btn-primary" style="font-size: 1rem;">Salvar Alterações</button>
     </div>
 
-    <div style="background: linear-gradient(135deg, var(--cor-verde-claro) 0%, #dcfce7 100%); padding: 24px; border-radius: 12px; margin-bottom: 32px; border: 1px solid var(--cor-verde-tenista);">
-        <div style="display: flex; align-items: center; margin-bottom: 16px;">
-            <span style="font-size: 1.5rem; margin-right: 12px;">📊</span>
-            <h2 style="color: var(--cor-verde-tenista); margin: 0;">Visualização Rápida</h2>
+    <div style="background: linear-gradient(135deg, var(--cor-verde-tenista) 0%, #B4D0C4); padding: 24px; border-radius: 12px; margin-bottom: 32px; border: 1px solid var(--cor-verde-tenista);">
+        <div style="display: flex; align-items: center; justify-content: center; margin-bottom: 16px;">
+            <h2 style="color: var(--cor-cinza-claro); margin: 0; align-items: center; justify-content: center; display: flex;">Visualização Rápida</h2>
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; text-align: center;">
             <div>
-                <div style="font-size: 2rem; font-weight: bold; color: var(--cor-verde-tenista);">{{ dados.total_voluntarios }}</div>
-                <div style="font-size: 0.9rem; color: var(--cor-verde-tenista);">Voluntários Ativos</div>
+                <div style="font-size: 2rem; font-weight: bold; color: var(--cor-cinza-claro);">{{ dados.total_voluntarios }}</div>
+                <div style="font-size: 0.9rem; color: var(--cor-cinza-claro);">Voluntários Ativos</div>
             </div>
             <div>
-                <div style="font-size: 2rem; font-weight: bold; color: var(--cor-verde-tenista);">{{ "{:,}".format(dados.total_horas) }}</div>
-                <div style="font-size: 0.9rem; color: var(--cor-verde-tenista);">Horas Doadas</div>
+                <div style="font-size: 2rem; font-weight: bold; color: var(--cor-cinza-claro);">{{ "{:,}".format(dados.total_horas) }}</div>
+                <div style="font-size: 0.9rem; color: var(--cor-cinza-claro);">Horas Doadas</div>
             </div>
             <div>
-                <div style="font-size: 2rem; font-weight: bold; color: var(--cor-verde-tenista);">R$ {{ "%.1f"|format(dados.economia_gerada / 1000000) }}M</div>
-                <div style="font-size: 0.9rem; color: var(--cor-verde-tenista);">Economia Gerada</div>
+                <div style="font-size: 2rem; font-weight: bold; color: var(--cor-cinza-claro);">R$ {{ "%.1f"|format(dados.economia_gerada / 1000000) }}M</div>
+                <div style="font-size: 0.9rem; color: var(--cor-cinza-claro);">Economia Gerada</div>
             </div>
             <div>
-                <div style="font-size: 2rem; font-weight: bold; color: var(--cor-verde-tenista);">{{ dados.satisfacao }}%</div>
-                <div style="font-size: 0.9rem; color: var(--cor-verde-tenista);">Satisfação</div>
+                <div style="font-size: 2rem; font-weight: bold; color: var(--cor-cinza-claro);">{{ dados.satisfacao }}%</div>
+                <div style="font-size: 0.9rem; color: var(--cor-cinza-claro);">Satisfação</div>
             </div>
         </div>
     </div>
@@ -45,7 +45,7 @@
     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px;">
         <div class="card">
             <div style="display: flex; align-items: center; margin-bottom: 24px;">
-                <span style="font-size: 1.5rem; margin-right: 12px;">📈</span>
+                <span style="font-size: 1.5rem; margin-right: 12px; color: var(--cor-verde-tenista);"><i class="fa-solid fa-chart-simple"></i></i></span>
                 <h2 style="color: var(--cor-verde-tenista); margin: 0;">Estatísticas Principais</h2>
             </div>
 
@@ -73,7 +73,7 @@
         </div>
         <div class="card">
             <div style="display: flex; align-items: center; margin-bottom: 24px;">
-                <span style="font-size: 1.5rem; margin-right: 12px;">👥</span>
+                <span style="font-size: 1.5rem; margin-right: 12px; color: var(--cor-verde-tenista);"><i class="fa-solid fa-chart-simple"></i></i></span>
                 <h2 style="color: var(--cor-verde-tenista); margin: 0;">Métricas de Impacto</h2>
             </div>
 
@@ -87,7 +87,7 @@
                 <input type="number" class="form-input" value="18" name="reducao_tempo">
             </div>
             <div style="border: 2px dashed var(--cor-cinza-claro); border-radius: 8px; padding: 24px; text-align: center; margin-top: 16px;">
-                <div style="font-size: 2rem; margin-bottom: 8px;">📁</div>
+                <div style="font-size: 2rem; margin-bottom: 8px;color: var(--cor-verde-tenista)"><i class="fa-regular fa-folder"></i></div>
                 <p style="color: var(--cor-cinza-texto); margin-bottom: 8px; font-size: 0.9rem;">
                     Upload de relatórios complementares
                 </p>
@@ -99,7 +99,7 @@
     <div class="card" style="margin-top: 32px;">
         <h2 style="color: var(--cor-verde-tenista); margin-bottom: 16px;">Instruções Importantes</h2>
         
-        <div style="display: flex; flex-direction: column; gap: 16px; font-size: 0.9rem; color: var(--cor-cinza-texto);">
+        <div style="display: flex; flex-direction: column; gap: 16px; font-size: 1rem; color: var(--cor-cinza-texto);">
             <div style="display: flex; align-items: start;">
                 <div style="width: 8px; height: 8px; background-color: var(--cor-verde-tenista); border-radius: 50%; margin-right: 12px; margin-top: 6px;"></div>
                 <p>
@@ -128,20 +128,20 @@
     <div class="card" style="margin-top: 32px;">
         <h2 style="color: var(--cor-verde-tenista); margin-bottom: 16px;">Últimas Alterações</h2>
         
-        <div style="display: flex; flex-direction: column; gap: 12px; font-size: 0.9rem;">
+        <div style="display: flex; flex-direction: column; gap: 12px; font-size: 1rem;">
             <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--cor-cinza-claro);">
-                <span style="color: var(--cor-cinza-texto);">Total de voluntários atualizado para 547</span>
+                <span style="color: var(--cor-cinza-texto);"><i class="fa-regular fa-bell"></i> Total de voluntários atualizado para 547</span>
                 <span style="color: #6b7280;">15/01/2025 - 09:30</span>
             </div>
             <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--cor-cinza-claro);">
-                <span style="color: var(--cor-cinza-texto);">Dados de dezembro 2024 inseridos</span>
+                <span style="color: var(--cor-cinza-texto);"><i class="fa-regular fa-bell"></i> Dados de dezembro 2024 inseridos</span>
                 <span style="color: #6b7280;">02/01/2025 - 14:15</span>
             </div>
             <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0;">
-                <span style="color: var(--cor-cinza-texto);">Taxa de satisfação atualizada</span>
+                <span style="color: var(--cor-cinza-texto);"><i class="fa-regular fa-bell"></i> Taxa de satisfação atualizada</span>
                 <span style="color: #6b7280;">28/12/2024 - 16:45</span>
             </div>
         </div>
     </div>
-</div>
+</div>a
 {% endblock %}
