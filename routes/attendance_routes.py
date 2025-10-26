@@ -30,10 +30,9 @@ def home():
 # ----------------------------
 # Registrar ponto via QR Code ou botão (usa usuário da sessão)
 # ----------------------------
-from flask import session, jsonify
 
-@attendance_bp.route('/auto_qr', methods=['GET', 'POST'])
-def auto_qr():
+@attendance_bp.route('/auto_qr', methods=['POST'])
+def auto_qr_session():
     if 'usuario_id' not in session:
         return jsonify({"message": "Usuário não logado!"}), 401
 
@@ -47,7 +46,6 @@ def auto_qr():
     conn = get_db_connection()
     cursor = conn.cursor()
 
-    # Verifica último registro
     cursor.execute(
         "SELECT tipo FROM registro_ponto WHERE usuario_id=%s ORDER BY data_hora DESC LIMIT 1",
         (usuario_id,)
@@ -63,7 +61,6 @@ def auto_qr():
         conn.close()
         return jsonify({"message": "Não é possível registrar saída sem entrada!"}), 400
 
-    # Insere registro
     cursor.execute(
         "INSERT INTO registro_ponto (usuario_id, tipo) VALUES (%s,%s)",
         (usuario_id, tipo)
@@ -73,6 +70,62 @@ def auto_qr():
     conn.close()
 
     return jsonify({"message": f"{tipo.capitalize()} registrada com sucesso!"})
+
+from flask import session, jsonify
+
+from datetime import datetime
+from flask import request, jsonify
+
+@attendance_bp.route('/auto_qr/<token>', methods=['GET', 'POST'])
+def auto_qr_token(token):
+    info = tokens_temp.get(token)
+    if not info:
+        return jsonify({"message": "Token inválido!"}), 401
+
+    if info["expira"] < datetime.now():
+        del tokens_temp[token]
+        return jsonify({"message": "Token expirado!"}), 401
+
+    usuario_id = info["usuario_id"]
+
+    # Definindo tipo automaticamente (entrada ou saída)
+    conn = get_db_connection()
+    cursor = conn.cursor()
+
+    cursor.execute(
+        "SELECT tipo FROM registro_ponto WHERE usuario_id=%s ORDER BY data_hora DESC LIMIT 1",
+        (usuario_id,)
+    )
+    ultimo = cursor.fetchone()
+
+    # Determina tipo automaticamente:
+    # Se último for 'entrada', registra 'saida'; senão registra 'entrada'
+    if ultimo and ultimo[0] == 'entrada':
+        tipo = 'saida'
+    else:
+        tipo = 'entrada'
+
+    # Verifica regras de registro
+    if tipo == 'entrada' and ultimo and ultimo[0] == 'entrada':
+        cursor.close()
+        conn.close()
+        return jsonify({"message": "Entrada já registrada!"}), 400
+    if tipo == 'saida' and (not ultimo or ultimo[0] != 'entrada'):
+        cursor.close()
+        conn.close()
+        return jsonify({"message": "Não é possível registrar saída sem entrada!"}), 400
+
+    # Inserir no banco
+    cursor.execute(
+        "INSERT INTO registro_ponto (usuario_id, tipo) VALUES (%s,%s)",
+        (usuario_id, tipo)
+    )
+    conn.commit()
+    cursor.close()
+    conn.close()
+
+    # Retorna mensagem
+    return jsonify({"message": f"{tipo.capitalize()} registrada com sucesso via QR Code!"})
 
 
 # ----------------------------
@@ -120,11 +173,12 @@ def historico_json():
 # ----------------------------
 @attendance_bp.route('/qr_code')
 def qr_code():
-    if 'usuario_logado' not in session:
+    if 'usuario_id' not in session:
         return "Faça login para gerar QR Code.", 403
 
-    usuario_id = session.get('id')
-    data = f"http://192.168.192.201:5000/registrar_ponto/auto_qr?usuario={usuario_id}"
+    usuario_id = session['usuario_id']
+    token = gerar_token(usuario_id)
+    data = f"http://192.168.192.201:5000/registrar_ponto/auto_qr/{token}"
 
     qr = qrcode.QRCode(box_size=10, border=4)
     qr.add_data(data)
@@ -135,3 +189,15 @@ def qr_code():
     img.save(buf, format='PNG')
     buf.seek(0)
     return send_file(buf, mimetype='image/png')
+
+import secrets
+from datetime import datetime, timedelta
+
+# Dicionário em memória para tokens válidos
+tokens_temp = {}
+
+def gerar_token(usuario_id):
+    token = secrets.token_urlsafe(16)
+    expiracao = datetime.now() + timedelta(minutes=5)  # válido 5 minutos
+    tokens_temp[token] = {"usuario_id": usuario_id, "expira": expiracao}
+    return token

@@ -26,8 +26,16 @@
 
 <script>
 function atualizarRelogio() {
-    document.getElementById('relogio').textContent = new Date().toLocaleString();
+    const now = new Date();
+    document.getElementById('relogio').textContent = now.toLocaleString('pt-BR', {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+    });
 }
+
 setInterval(atualizarRelogio, 1000);
 window.onload = () => {
     atualizarRelogio();
@@ -75,7 +83,15 @@ async function carregarHistorico() {
 
         registros.forEach(r => {
             const li = document.createElement('li');
-            li.textContent = `${r.tipo} - ${r.data_hora}`;
+            const dataObj = new Date(r.data_hora);
+                li.textContent = `${r.tipo} - ${dataObj.toLocaleString('pt-BR', {
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                })}`;
+
             ul.appendChild(li);
         });
     } catch(err) {
