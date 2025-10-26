@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Histórico de Pontos{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/attendance.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="card card-historico">
+
+        <!-- Cabeçalho do card -->
+        <div class="card-header">
+            <h1>Histórico de Pontos</h1>
+            {% if session.tipo == 'admin' %}
+                <p>Visualize os registros de todos os voluntários.</p>
+            {% else %}
+                <p>Acompanhe seus registros de ponto.</p>
+            {% endif %}
+        </div>
+
+        <!-- Mensagens flash -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="alert alert-{{ category }}">{{ message | safe }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <!-- Tabela de registros -->
+        {% if registros %}
+            <div class="table-container">
+                <table class="tabela-ponto">
+                    <thead>
+                        <tr>
+                            {% if session.tipo == 'admin' %}
+                                <th>Voluntário</th>
+                            {% endif %}
+                            <th>Tipo</th>
+                            <th>Data e Hora</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for registro in registros %}
+                            <tr>
+                                {% if session.tipo == 'admin' %}
+                                    <td class="tabela-usuario">{{ registro.nome }}</td>
+                                {% endif %}
+                                <td>
+                                    {% if registro.tipo == 'entrada' %}
+                                        <span class="tag tag-entrada">Entrada</span>
+                                    {% else %}
+                                        <span class="tag tag-saida">Saída</span>
+                                    {% endif %}
+                                </td>
+                                <td class="tabela-data">{{ registro.data_hora }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="sem-registros">Nenhum registro de ponto encontrado.</p>
+        {% endif %}
+
+        <!-- Links de navegação -->
+        <div class="ponto-links">
+            <a href="{{ url_for('attendance.home') }}" class="ponto-link">⬅️ Voltar para Bater Ponto</a>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

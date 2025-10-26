@@ -7,7 +7,6 @@
 {% endblock %}
 
 {% block content %}
-<!-- Header do Dashboard -->
 <div class="dashboard-header">
     <div class="container">
         <h1 class="dashboard-title">Olá, {{ dados.nome }}! 👋</h1>
@@ -18,7 +17,6 @@
 </div>
 
 <div class="container">
-    <!-- Cards de Estatísticas -->
     <div class="stats-cards">
         <div class="stat-card">
             <div class="stat-card-icon green">⏰</div>
@@ -44,10 +42,7 @@
             <div class="stat-card-label">Total de horas</div>
         </div>
     </div>
-
-    <!-- Conteúdo Principal -->
     <div class="dashboard-content">
-        <!-- Painel Principal -->
         <div class="main-panel">
             <h2 class="panel-title">Próximas Atividades</h2>
             
@@ -67,17 +62,12 @@
                 </div>
             {% endif %}
         </div>
-
-        <!-- Painel Lateral -->
         <div class="side-panel">
-            <!-- Ações Rápidas -->
             <div class="quick-actions">
                 <h3 class="panel-title">Ações Rápidas</h3>
                 <a href="{{ url_for('volunteer.perfil') }}" class="btn btn-primary">Editar Perfil</a>
                 <a href="{{ url_for('volunteer.comunicacao') }}" class="btn btn-secondary">Ver Avisos</a>
             </div>
-
-            <!-- Dica do Dia -->
             <div class="card" style="background-color: var(--cor-verde-claro); border: 1px solid var(--cor-verde-tenista);">
                 <h3 style="color: var(--cor-verde-tenista); margin-bottom: 12px;">💡 Dica do Dia</h3>
                 <p style="color: var(--cor-verde-tenista); font-size: 0.9rem;">

@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Bater Ponto - Controle de Ponto{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/attendance.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="card card-ponto">
+
+        <!-- Cabeçalho -->
+        <div class="card-header">
+            <h1>Bater Ponto</h1>
+            <p>Registre sua entrada ou saída escaneando seu QR Code ou clicando nos botões abaixo.</p>
+        </div>
+
+        <!-- Horário -->
+        <div class="ponto-hora">
+            🕒 Agora: <span id="relogio"></span>
+        </div>
+
+        <!-- Saudação -->
+        <div class="ponto-info">
+            <p>Olá, <strong>{{ user_name }}</strong>! Escolha sua ação:</p>
+        </div>
+
+        <!-- QR Code -->
+        <div class="qr-code-container">
+            <h3>Escaneie para registrar seu ponto:</h3>
+            <img src="{{ url_for('attendance.qr_code') }}" alt="QR Code de Ponto">
+        </div>
+
+
+        <!-- Botões de ação -->
+        <div class="ponto-actions">
+            <form method="POST" class="ponto-form">
+                <input type="hidden" name="tipo_ponto" value="entrada">
+                <button type="submit" class="btn btn-primary btn-action">Registrar Entrada</button>
+            </form>
+            <form method="POST" class="ponto-form">
+                <input type="hidden" name="tipo_ponto" value="saida">
+                <button type="submit" class="btn btn-secondary btn-action">Registrar Saída</button>
+            </form>
+        </div>
+
+        <!-- Links extras -->
+        <div class="ponto-links">
+            {% if session.tipo == 'admin' %}
+                <a href="{{ url_for('attendance.historico') }}" class="ponto-link">📜 Ver Histórico (Admin)</a>
+            {% endif %}
+            <a href="{{ url_for('auth.logout') }}" class="ponto-link">🚪 Sair (Logout)</a>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function atualizarRelogio() {
+    const relogio = document.getElementById('relogio');
+    const agora = new Date();
+
+    const horas = agora.getHours().toString().padStart(2, '0');
+    const minutos = agora.getMinutes().toString().padStart(2, '0');
+    const segundos = agora.getSeconds().toString().padStart(2, '0');
+
+    const data = agora.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
+
+    relogio.textContent = `${data} — ${horas}:${minutos}:${segundos}`;
+}
+
+setInterval(atualizarRelogio, 1000);
+window.onload = atualizarRelogio;
+</script>
+{% endblock %}
