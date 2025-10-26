@@ -1,89 +1,139 @@
-import io
-import qrcode
-from flask import Blueprint, render_template, session, redirect, url_for, request, flash, send_file
-from datetime import datetime
+import mysql.connector
+from flask import Blueprint, request, render_template
 
-attendance_bp = Blueprint('attendance', __name__, url_prefix='/ponto')
+attendance_bp = Blueprint('attendance', __name__, url_prefix='/registrar_ponto')
 
-# Lista mockada de registros de ponto
-pontos = []
-
-# Função de verificação de login
-def verificar_login():
-    if 'usuario_logado' not in session:
-        flash('Você precisa estar logado para acessar esta página.', 'error')
-        return False
-    return True
-
-@attendance_bp.route('/', methods=['GET', 'POST'])
-def home():
-    if not verificar_login():
-        return redirect(url_for('auth_bp.login'))
-
-    usuario_id = session.get('email')
-
-    if request.method == 'POST':
-        tipo = request.form.get('tipo_ponto')  # 'entrada' ou 'saida'
-        ultimo_registro = next((p for p in reversed(pontos) if p['usuario_id'] == usuario_id), None)
-
-        # Bloqueios de entrada/saída
-        if tipo == 'entrada' and ultimo_registro and ultimo_registro['tipo'] == 'entrada':
-            flash('Você já registrou a entrada. Registre a saída primeiro.', 'error')
-            return redirect(url_for('attendance.home'))
-
-        if tipo == 'saida' and (not ultimo_registro or ultimo_registro['tipo'] != 'entrada'):
-            flash('Você não pode registrar saída sem ter registrado entrada.', 'error')
-            return redirect(url_for('attendance.home'))
-
-        # Registrar ponto
-        registro = {
-            'usuario_id': usuario_id,
-            'nome': session.get('nome'),
-            'tipo': tipo,
-            'data_hora': datetime.now().strftime('%d/%m/%Y %H:%M:%S')
-        }
-        pontos.append(registro)
-        flash(f'{tipo.capitalize()} registrada com sucesso!', 'success')
-        return redirect(url_for('attendance.home'))
-
-    return render_template(
-        'ponto/home.html',
-        user_name=session.get('nome'),
-        user_id=usuario_id
+# ----------------------------
+# Conexão com MySQL
+# ----------------------------
+def get_db_connection():
+    return mysql.connector.connect(
+        host='localhost',
+        user='root',
+        password='***REMOVIDO***',
+        database='controle_ponto'
     )
 
-# Rota para gerar QR Code automático para o usuário logado
-@attendance_bp.route('/qr_code')
-def qr_code():
-    if not verificar_login():
-        return redirect(url_for('auth.login'))
+# ----------------------------
+# Página principal
+# ----------------------------
+@attendance_bp.route('/')
+def home():
+    # Mock de usuário para teste
+    usuario_mock = {'id': 1, 'nome': 'Maria Silva'}
+    return render_template('ponto/home.html', user_name=usuario_mock['nome'], user_id=usuario_mock['id'])
 
-    # Pega o ID do usuário logado da sessão
-    usuario_id = session.get('email')
+# ----------------------------
+# Registrar ponto via POST
+# ----------------------------
+@attendance_bp.route('/registrar', methods=['POST'])
+def registrar():
+    dados = request.get_json()
+    tipo = dados['tipo_ponto']
+    usuario_id = dados['usuario_id']
 
-    # Dados que o QR Code vai ter (pode ser token, ID ou URL para registrar ponto)
-    qr_data = f"PONTO:{usuario_id}"
+    conn = get_db_connection()
+    cursor = conn.cursor()
 
-    # Gera QR Code
-    qr_img = qrcode.make(qr_data)
+    cursor.execute(
+        "SELECT tipo FROM registro_ponto WHERE usuario_id=%s ORDER BY data_hora DESC LIMIT 1",
+        (usuario_id,)
+    )
+    ultimo = cursor.fetchone()
 
-    # Converte para bytes e envia para o navegador
-    img_io = io.BytesIO()
-    qr_img.save(img_io, 'PNG')
-    img_io.seek(0)
-    return send_file(img_io, mimetype='image/png')
+    if tipo == 'entrada' and ultimo and ultimo[0] == 'entrada':
+        cursor.close()
+        conn.close()
+        return {'message': 'Entrada já registrada!'}, 400
+    if tipo == 'saida' and (not ultimo or ultimo[0] != 'entrada'):
+        cursor.close()
+        conn.close()
+        return {'message': 'Não é possível registrar saída sem entrada!'}, 400
 
+    # Insere registro
+    cursor.execute(
+        "INSERT INTO registro_ponto (usuario_id, tipo) VALUES (%s,%s)",
+        (usuario_id, tipo)
+    )
+    conn.commit()
+    cursor.close()
+    conn.close()
+
+    return {'message': f'{tipo.capitalize()} registrada com sucesso!'}
+
+# ----------------------------
+# Histórico de registros
+# ----------------------------
+
+from flask import jsonify
 
 @attendance_bp.route('/historico')
 def historico():
-    if not verificar_login():
-        return redirect(url_for('auth_bp.login'))
+    conn = get_db_connection()
+    cursor = conn.cursor(dictionary=True)
+    cursor.execute(
+        "SELECT tipo, data_hora FROM registro_ponto WHERE usuario_id=%s ORDER BY data_hora DESC",
+        (1,)
+    )
+    registros = cursor.fetchall()
+    cursor.close()
+    conn.close()
+    return jsonify(registros)
 
-    # Admin vê todos os registros
-    if session.get('tipo') == 'admin':
-        registros = pontos
-    else:
-        # Voluntário vê apenas os próprios registros
-        registros = [p for p in pontos if p['usuario_id'] == session.get('email')]
+import io
+import qrcode
+from flask import send_file
 
-    return render_template('ponto/historico.html', registros=registros)
+@attendance_bp.route('/qr_code')
+def qr_code():
+    # Pode personalizar o dado do QR Code, aqui usamos o ID do usuário mock
+    data = "http://192.168.192.201:5000/registrar_ponto?usuario=1"
+
+
+    qr = qrcode.QRCode(box_size=10, border=4)
+    qr.add_data(data)
+    qr.make(fit=True)
+
+    img = qr.make_image(fill_color="black", back_color="white")
+
+    # Retorna a imagem como PNG
+    buf = io.BytesIO()
+    img.save(buf, format='PNG')
+    buf.seek(0)
+    return send_file(buf, mimetype='image/png')
+
+@attendance_bp.route('/registrar_entrada_qr')
+def registrar_entrada_qr():
+    usuario_id = request.args.get('usuario')
+
+    if not usuario_id:
+        return "ID do usuário não informado!", 400
+
+    conn = get_db_connection()
+    cursor = conn.cursor()
+
+    # Verifica último registro
+    cursor.execute(
+        "SELECT tipo FROM registro_ponto WHERE usuario_id=%s ORDER BY data_hora DESC LIMIT 1",
+        (usuario_id,)
+    )
+    ultimo = cursor.fetchone()
+
+    if ultimo and ultimo[0] == 'entrada':
+        cursor.close()
+        conn.close()
+        return "Entrada já registrada!", 400
+
+    # Insere registro de entrada
+    cursor.execute(
+        "INSERT INTO registro_ponto (usuario_id, tipo) VALUES (%s, %s)",
+        (usuario_id, 'entrada')
+    )
+    conn.commit()
+    cursor.close()
+    conn.close()
+
+    return "Entrada registrada com sucesso!"
+
+
+

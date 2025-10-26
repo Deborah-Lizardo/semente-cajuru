@@ -9,8 +9,6 @@
 {% block content %}
 <div class="container">
     <div class="card card-historico">
-
-        <!-- Cabeçalho do card -->
         <div class="card-header">
             <h1>Histórico de Pontos</h1>
             {% if session.tipo == 'admin' %}
@@ -20,56 +18,73 @@
             {% endif %}
         </div>
 
-        <!-- Mensagens flash -->
-        {% with messages = get_flashed_messages(with_categories=true) %}
-          {% if messages %}
-            {% for category, message in messages %}
-              <div class="alert alert-{{ category }}">{{ message | safe }}</div>
-            {% endfor %}
-          {% endif %}
-        {% endwith %}
+        <div id="flash-container"></div>
 
-        <!-- Tabela de registros -->
-        {% if registros %}
-            <div class="table-container">
-                <table class="tabela-ponto">
-                    <thead>
-                        <tr>
-                            {% if session.tipo == 'admin' %}
-                                <th>Voluntário</th>
-                            {% endif %}
-                            <th>Tipo</th>
-                            <th>Data e Hora</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for registro in registros %}
-                            <tr>
-                                {% if session.tipo == 'admin' %}
-                                    <td class="tabela-usuario">{{ registro.nome }}</td>
-                                {% endif %}
-                                <td>
-                                    {% if registro.tipo == 'entrada' %}
-                                        <span class="tag tag-entrada">Entrada</span>
-                                    {% else %}
-                                        <span class="tag tag-saida">Saída</span>
-                                    {% endif %}
-                                </td>
-                                <td class="tabela-data">{{ registro.data_hora }}</td>
-                            </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            </div>
-        {% else %}
-            <p class="sem-registros">Nenhum registro de ponto encontrado.</p>
-        {% endif %}
+        <div class="table-container">
+            <table class="tabela-ponto">
+                <thead>
+                    <tr>
+                        {% if session.tipo == 'admin' %}
+                            <th>Voluntário</th>
+                        {% endif %}
+                        <th>Tipo</th>
+                        <th>Data e Hora</th>
+                    </tr>
+                </thead>
+                <tbody id="registros-tbody"></tbody>
+            </table>
+            <p id="sem-registros" class="sem-registros" style="display:none;">Nenhum registro de ponto encontrado.</p>
+        </div>
 
-        <!-- Links de navegação -->
         <div class="ponto-links">
             <a href="{{ url_for('attendance.home') }}" class="ponto-link">⬅️ Voltar para Bater Ponto</a>
         </div>
-
     </div>
 </div>
+
+<script>
+async function carregarHistorico() {
+    try {
+        const res = await fetch('/registrar_ponto/historico');
+        const registros = await res.json();
+
+        const tbody = document.getElementById('registros-tbody');
+        tbody.innerHTML = '';
+
+        if (registros.length === 0) {
+            document.getElementById('sem-registros').style.display = 'block';
+            return;
+        }
+
+        document.getElementById('sem-registros').style.display = 'none';
+
+        registros.forEach(registro => {
+            const tr = document.createElement('tr');
+
+            {% if session.tipo == 'admin' %}
+            const tdNome = document.createElement('td');
+            tdNome.textContent = registro.nome;
+            tr.appendChild(tdNome);
+            {% endif %}
+
+            const tdTipo = document.createElement('td');
+            tdTipo.innerHTML = registro.tipo === 'entrada'
+                ? '<span class="tag tag-entrada">Entrada</span>'
+                : '<span class="tag tag-saida">Saída</span>';
+            tr.appendChild(tdTipo);
+
+            const tdData = document.createElement('td');
+            tdData.textContent = registro.data_hora;
+            tr.appendChild(tdData);
+
+            tbody.appendChild(tr);
+        });
+    } catch (err) {
+        const flash = document.getElementById('flash-container');
+        flash.innerHTML = `<div class="alert alert-danger">Erro ao carregar histórico: ${err.message}</div>`;
+    }
+}
+
+window.onload = carregarHistorico;
+</script>
 {% endblock %}

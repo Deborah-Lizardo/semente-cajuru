@@ -9,50 +9,18 @@
 {% block content %}
 <div class="container">
     <div class="card card-ponto">
+        <h1>Bater Ponto</h1>
+        <p>Olá, <strong>{{ user_name }}</strong>!</p>
 
-        <!-- Cabeçalho -->
-        <div class="card-header">
-            <h1>Bater Ponto</h1>
-            <p>Registre sua entrada ou saída escaneando seu QR Code ou clicando nos botões abaixo.</p>
-        </div>
+        <div class="ponto-hora">🕒 Agora: <span id="relogio"></span></div>
 
-        <!-- Horário -->
-        <div class="ponto-hora">
-            🕒 Agora: <span id="relogio"></span>
-        </div>
+        <img src="{{ url_for('attendance.qr_code') }}" alt="QR Code">
 
-        <!-- Saudação -->
-        <div class="ponto-info">
-            <p>Olá, <strong>{{ user_name }}</strong>! Escolha sua ação:</p>
-        </div>
+        <button onclick="registrarPonto('entrada')">Registrar Entrada</button>
+        <button onclick="registrarPonto('saida')">Registrar Saída</button>
 
-        <!-- QR Code -->
-        <div class="qr-code-container">
-            <h3>Escaneie para registrar seu ponto:</h3>
-            <img src="{{ url_for('attendance.qr_code') }}" alt="QR Code de Ponto">
-        </div>
-
-
-        <!-- Botões de ação -->
-        <div class="ponto-actions">
-            <form method="POST" class="ponto-form">
-                <input type="hidden" name="tipo_ponto" value="entrada">
-                <button type="submit" class="btn btn-primary btn-action">Registrar Entrada</button>
-            </form>
-            <form method="POST" class="ponto-form">
-                <input type="hidden" name="tipo_ponto" value="saida">
-                <button type="submit" class="btn btn-secondary btn-action">Registrar Saída</button>
-            </form>
-        </div>
-
-        <!-- Links extras -->
-        <div class="ponto-links">
-            {% if session.tipo == 'admin' %}
-                <a href="{{ url_for('attendance.historico') }}" class="ponto-link">📜 Ver Histórico (Admin)</a>
-            {% endif %}
-            <a href="{{ url_for('auth.logout') }}" class="ponto-link">🚪 Sair (Logout)</a>
-        </div>
-
+        <h3>Histórico:</h3>
+        <ul id="listaHistorico"></ul>
     </div>
 </div>
 
@@ -60,17 +28,39 @@
 function atualizarRelogio() {
     const relogio = document.getElementById('relogio');
     const agora = new Date();
+    relogio.textContent = agora.toLocaleString();
+}
+setInterval(atualizarRelogio, 1000);
+window.onload = () => {
+    atualizarRelogio();
+    carregarHistorico();
+};
 
-    const horas = agora.getHours().toString().padStart(2, '0');
-    const minutos = agora.getMinutes().toString().padStart(2, '0');
-    const segundos = agora.getSeconds().toString().padStart(2, '0');
-
-    const data = agora.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
-
-    relogio.textContent = `${data} — ${horas}:${minutos}:${segundos}`;
+async function registrarPonto(tipo) {
+    try {
+        const res = await fetch('/registrar_ponto/registrar', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({ tipo_ponto: tipo, usuario_id: 1 })
+        });
+        const data = await res.json();
+        alert(data.message);
+        carregarHistorico();
+    } catch(err) {
+        alert('Erro ao registrar ponto: ' + err.message);
+    }
 }
 
-setInterval(atualizarRelogio, 1000);
-window.onload = atualizarRelogio;
+async function carregarHistorico() {
+    const res = await fetch('/registrar_ponto/historico');
+    const registros = await res.json();
+    const ul = document.getElementById('listaHistorico');
+    ul.innerHTML = '';
+    registros.forEach(r => {
+        const li = document.createElement('li');
+        li.textContent = `${r.tipo} - ${r.data_hora}`;
+        ul.appendChild(li);
+    });
+}
 </script>
 {% endblock %}
