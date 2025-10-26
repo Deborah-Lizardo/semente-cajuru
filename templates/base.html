@@ -20,10 +20,11 @@
                 Projeto Semente Cajuru
                 </a>
                 <nav class="nav-menu">
-                    {% if session.usuario_logado %}
+                    {% if session.get('usuario_logado') %}
                         {% set current_path = request.path %}
-                        {# MANAGER#}
-                        {% if session.tipo == 'admin' %}
+
+                        {# ADMIN #}
+                        {% if session.get('tipo') == 'admin' %}
                             {% if current_path == url_for('admin.dashboard') %}
                                 <a href="{{ url_for('admin.dashboard') }}"><strong>Dashboard</strong></a>
                             {% else %}
@@ -48,13 +49,11 @@
                                 <a href="{{ url_for('admin.admin_transparencia') }}">Transparência</a>
                             {% endif %}
 
-                             {% if current_path == url_for('attendance.home') %}
+                            {% if current_path == url_for('attendance.home') %}
                                 <a href="{{ url_for('attendance.home') }}" class="action-button"><strong>Registrar Ponto</strong></a>
                             {% else %}
                                 <a href="{{ url_for('attendance.home') }}" class="action-button">Registrar Ponto</a>
                             {% endif %}
-
-                            {# MANAGER ATTEDANCE#}
 
                             {% if current_path == url_for('attendance.historico') %}
                                 <a href="{{ url_for('attendance.historico') }}" class="logout-link"><strong>Ver Histórico</strong></a>
@@ -62,8 +61,8 @@
                                 <a href="{{ url_for('attendance.historico') }}" class="logout-link">Ver Histórico</a>
                             {% endif %}
 
+                        {# VOLUNTÁRIO #}
                         {% else %}
-                           {# VOLUNTEER #}
                             {% if current_path == url_for('volunteer.dashboard') %}
                                 <a href="{{ url_for('volunteer.dashboard') }}"><strong>Dashboard</strong></a>
                             {% else %}
@@ -81,8 +80,8 @@
                             {% else %}
                                 <a href="{{ url_for('volunteer.perfil') }}">Meu Perfil</a>
                             {% endif %}
-                           {# VOLUNTEER ATTENDANCE #}
-                              {% if current_path == url_for('attendance.home') %}
+
+                            {% if current_path == url_for('attendance.home') %}
                                 <a href="{{ url_for('attendance.home') }}" class="action-button"><strong>Registrar Ponto</strong></a>
                             {% else %}
                                 <a href="{{ url_for('attendance.home') }}" class="action-button">Registrar Ponto</a>

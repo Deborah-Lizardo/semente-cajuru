@@ -4,84 +4,98 @@
 
 {% block head %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/pages/attendance.css') }}">
+<style>
+/* Estilos rápidos para tags de entrada/saída */
+.tag {
+    padding: 3px 8px;
+    border-radius: 4px;
+    color: #fff;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.tag-entrada { background-color: #4caf50; } /* verde */
+.tag-saida { background-color: #f44336; }   /* vermelho */
+</style>
 {% endblock %}
 
 {% block content %}
 <div class="container">
     <div class="card card-historico">
-        <div class="card-header">
-            <h1>Histórico de Pontos</h1>
-            {% if session.tipo == 'admin' %}
-                <p>Visualize os registros de todos os voluntários.</p>
-            {% else %}
-                <p>Acompanhe seus registros de ponto.</p>
-            {% endif %}
-        </div>
+        <h1>Histórico de Pontos</h1>
+        {% if session.get('tipo') == 'admin' %}
+            <p>Visualize os registros de todos os voluntários.</p>
+        {% else %}
+            <p>Acompanhe seus registros de ponto.</p>
+        {% endif %}
 
-        <div id="flash-container"></div>
+        <table class="tabela-ponto">
+            <thead>
+                <tr>
+                    {% if session.get('tipo') == 'admin' %}
+                        <th>Voluntário</th>
+                    {% endif %}
+                    <th>Tipo</th>
+                    <th>Data e Hora</th>
+                </tr>
+            </thead>
+            <tbody id="registros-tbody"></tbody>
+        </table>
+        <p id="sem-registros" style="display:none;">Nenhum registro encontrado.</p>
 
-        <div class="table-container">
-            <table class="tabela-ponto">
-                <thead>
-                    <tr>
-                        {% if session.tipo == 'admin' %}
-                            <th>Voluntário</th>
-                        {% endif %}
-                        <th>Tipo</th>
-                        <th>Data e Hora</th>
-                    </tr>
-                </thead>
-                <tbody id="registros-tbody"></tbody>
-            </table>
-            <p id="sem-registros" class="sem-registros" style="display:none;">Nenhum registro de ponto encontrado.</p>
-        </div>
-
-        <div class="ponto-links">
-            <a href="{{ url_for('attendance.home') }}" class="ponto-link">⬅️ Voltar para Bater Ponto</a>
-        </div>
+        <a href="{{ url_for('attendance.home') }}">⬅️ Voltar para Bater Ponto</a>
     </div>
 </div>
 
 <script>
+const tipoUsuario = "{{ session.get('tipo', '') }}";
+
 async function carregarHistorico() {
     try {
-        const res = await fetch('/registrar_ponto/historico');
+        const res = await fetch('{{ url_for("attendance.historico_json") }}');
         const registros = await res.json();
 
         const tbody = document.getElementById('registros-tbody');
         tbody.innerHTML = '';
 
+        const semRegistros = document.getElementById('sem-registros');
+
         if (registros.length === 0) {
-            document.getElementById('sem-registros').style.display = 'block';
+            semRegistros.style.display = 'block';
             return;
+        } else {
+            semRegistros.style.display = 'none';
         }
 
-        document.getElementById('sem-registros').style.display = 'none';
-
-        registros.forEach(registro => {
+        registros.forEach(r => {
             const tr = document.createElement('tr');
 
-            {% if session.tipo == 'admin' %}
-            const tdNome = document.createElement('td');
-            tdNome.textContent = registro.nome;
-            tr.appendChild(tdNome);
-            {% endif %}
+            // Mostrar nome só se for admin
+            if (tipoUsuario === 'admin') {
+                const tdNome = document.createElement('td');
+                tdNome.textContent = r.nome || '-';
+                tr.appendChild(tdNome);
+            }
 
             const tdTipo = document.createElement('td');
-            tdTipo.innerHTML = registro.tipo === 'entrada'
+            tdTipo.innerHTML = r.tipo === 'entrada'
                 ? '<span class="tag tag-entrada">Entrada</span>'
                 : '<span class="tag tag-saida">Saída</span>';
             tr.appendChild(tdTipo);
 
             const tdData = document.createElement('td');
-            tdData.textContent = registro.data_hora;
+            const dataObj = new Date(r.data_hora);
+            tdData.textContent = dataObj.toLocaleString('pt-BR', {
+                day: '2-digit', month: '2-digit', year: 'numeric',
+                hour: '2-digit', minute: '2-digit', second: '2-digit'
+            });
             tr.appendChild(tdData);
 
             tbody.appendChild(tr);
         });
     } catch (err) {
-        const flash = document.getElementById('flash-container');
-        flash.innerHTML = `<div class="alert alert-danger">Erro ao carregar histórico: ${err.message}</div>`;
+        console.error(err);
+        alert('Erro ao carregar histórico: ' + err.message);
     }
 }
 

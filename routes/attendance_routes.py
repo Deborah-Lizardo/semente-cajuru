@@ -1,5 +1,8 @@
 import mysql.connector
-from flask import Blueprint, request, render_template
+from flask import Blueprint, request, render_template, session, jsonify, send_file
+import io
+import qrcode
+from flask import session, jsonify
 
 attendance_bp = Blueprint('attendance', __name__, url_prefix='/registrar_ponto')
 
@@ -19,95 +22,27 @@ def get_db_connection():
 # ----------------------------
 @attendance_bp.route('/')
 def home():
-    # Mock de usuário para teste
-    usuario_mock = {'id': 1, 'nome': 'Maria Silva'}
-    return render_template('ponto/home.html', user_name=usuario_mock['nome'], user_id=usuario_mock['id'])
+    if 'usuario_logado' not in session:
+        return "Acesso negado! Faça login.", 403
+
+    return render_template('ponto/home.html')
 
 # ----------------------------
-# Registrar ponto via POST
+# Registrar ponto via QR Code ou botão (usa usuário da sessão)
 # ----------------------------
-@attendance_bp.route('/registrar', methods=['POST'])
-def registrar():
+from flask import session, jsonify
+
+@attendance_bp.route('/auto_qr', methods=['GET', 'POST'])
+def auto_qr():
+    if 'usuario_id' not in session:
+        return jsonify({"message": "Usuário não logado!"}), 401
+
+    usuario_id = session['usuario_id']
     dados = request.get_json()
-    tipo = dados['tipo_ponto']
-    usuario_id = dados['usuario_id']
+    tipo = dados.get('tipo_ponto')
 
-    conn = get_db_connection()
-    cursor = conn.cursor()
-
-    cursor.execute(
-        "SELECT tipo FROM registro_ponto WHERE usuario_id=%s ORDER BY data_hora DESC LIMIT 1",
-        (usuario_id,)
-    )
-    ultimo = cursor.fetchone()
-
-    if tipo == 'entrada' and ultimo and ultimo[0] == 'entrada':
-        cursor.close()
-        conn.close()
-        return {'message': 'Entrada já registrada!'}, 400
-    if tipo == 'saida' and (not ultimo or ultimo[0] != 'entrada'):
-        cursor.close()
-        conn.close()
-        return {'message': 'Não é possível registrar saída sem entrada!'}, 400
-
-    # Insere registro
-    cursor.execute(
-        "INSERT INTO registro_ponto (usuario_id, tipo) VALUES (%s,%s)",
-        (usuario_id, tipo)
-    )
-    conn.commit()
-    cursor.close()
-    conn.close()
-
-    return {'message': f'{tipo.capitalize()} registrada com sucesso!'}
-
-# ----------------------------
-# Histórico de registros
-# ----------------------------
-
-from flask import jsonify
-
-@attendance_bp.route('/historico')
-def historico():
-    conn = get_db_connection()
-    cursor = conn.cursor(dictionary=True)
-    cursor.execute(
-        "SELECT tipo, data_hora FROM registro_ponto WHERE usuario_id=%s ORDER BY data_hora DESC",
-        (1,)
-    )
-    registros = cursor.fetchall()
-    cursor.close()
-    conn.close()
-    return jsonify(registros)
-
-import io
-import qrcode
-from flask import send_file
-
-@attendance_bp.route('/qr_code')
-def qr_code():
-    # Pode personalizar o dado do QR Code, aqui usamos o ID do usuário mock
-    data = "http://192.168.192.201:5000/registrar_ponto?usuario=1"
-
-
-    qr = qrcode.QRCode(box_size=10, border=4)
-    qr.add_data(data)
-    qr.make(fit=True)
-
-    img = qr.make_image(fill_color="black", back_color="white")
-
-    # Retorna a imagem como PNG
-    buf = io.BytesIO()
-    img.save(buf, format='PNG')
-    buf.seek(0)
-    return send_file(buf, mimetype='image/png')
-
-@attendance_bp.route('/registrar_entrada_qr')
-def registrar_entrada_qr():
-    usuario_id = request.args.get('usuario')
-
-    if not usuario_id:
-        return "ID do usuário não informado!", 400
+    if not tipo:
+        return jsonify({"message": "Tipo de ponto não informado!"}), 400
 
     conn = get_db_connection()
     cursor = conn.cursor()
@@ -119,21 +54,84 @@ def registrar_entrada_qr():
     )
     ultimo = cursor.fetchone()
 
-    if ultimo and ultimo[0] == 'entrada':
+    if tipo == 'entrada' and ultimo and ultimo[0] == 'entrada':
         cursor.close()
         conn.close()
-        return "Entrada já registrada!", 400
+        return jsonify({"message": "Entrada já registrada!"}), 400
+    if tipo == 'saida' and (not ultimo or ultimo[0] != 'entrada'):
+        cursor.close()
+        conn.close()
+        return jsonify({"message": "Não é possível registrar saída sem entrada!"}), 400
 
-    # Insere registro de entrada
+    # Insere registro
     cursor.execute(
-        "INSERT INTO registro_ponto (usuario_id, tipo) VALUES (%s, %s)",
-        (usuario_id, 'entrada')
+        "INSERT INTO registro_ponto (usuario_id, tipo) VALUES (%s,%s)",
+        (usuario_id, tipo)
     )
     conn.commit()
     cursor.close()
     conn.close()
 
-    return "Entrada registrada com sucesso!"
+    return jsonify({"message": f"{tipo.capitalize()} registrada com sucesso!"})
 
 
+# ----------------------------
+# Histórico de registros do usuário logado
+# ----------------------------
 
+# Rota que retorna o template
+@attendance_bp.route('/historico_page')
+def historico():
+    return render_template('ponto/historico.html')
+
+# Rota que retorna JSON para JS
+@attendance_bp.route('/registrar_ponto/historico', methods=['GET'])
+def historico_json():
+    usuario_id = session.get('usuario_id')
+    tipo_usuario = session.get('tipo')
+
+    conn = get_db_connection()
+    cursor = conn.cursor(dictionary=True)
+
+    if tipo_usuario == 'admin':
+        cursor.execute("""
+            SELECT r.tipo, r.data_hora, u.nome 
+            FROM registro_ponto r
+            JOIN usuario u ON u.id = r.usuario_id
+            ORDER BY r.data_hora DESC
+        """)
+    else:
+        cursor.execute("""
+            SELECT r.tipo, r.data_hora
+            FROM registro_ponto r
+            WHERE r.usuario_id = %s
+            ORDER BY r.data_hora DESC
+        """, (usuario_id,))
+
+    registros = cursor.fetchall()
+    cursor.close()
+    conn.close()
+
+    return jsonify(registros)
+
+
+# ----------------------------
+# Gerar QR Code apontando para rota de registro automático
+# ----------------------------
+@attendance_bp.route('/qr_code')
+def qr_code():
+    if 'usuario_logado' not in session:
+        return "Faça login para gerar QR Code.", 403
+
+    usuario_id = session.get('id')
+    data = f"http://192.168.192.201:5000/registrar_ponto/auto_qr?usuario={usuario_id}"
+
+    qr = qrcode.QRCode(box_size=10, border=4)
+    qr.add_data(data)
+    qr.make(fit=True)
+
+    img = qr.make_image(fill_color="black", back_color="white")
+    buf = io.BytesIO()
+    img.save(buf, format='PNG')
+    buf.seek(0)
+    return send_file(buf, mimetype='image/png')
