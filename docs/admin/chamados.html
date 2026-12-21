@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chamados de Suporte - Admin</title>
+
+    <link rel="stylesheet" href="../static/css/default/reset.css">
+    <link rel="stylesheet" href="../static/css/default/base.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    
+<link rel="stylesheet" href="../static/css/pages/attendance.css">
+
+    <link rel="stylesheet" href="../static/demo/demo.css">
+</head>
+<body data-demo-papel="admin" data-demo-raiz="..">
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="../index.html" class="logo">
+                <img src="../static/images/logo.svg" alt="Projeto Semente Cajuru" class="logo-icon" />
+                Projeto Semente Cajuru
+                </a>
+                <button type="button" class="menu-toggle" aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menu">
+                    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                </button>
+                <nav class="nav-menu" id="menu-principal">
+                    
+                        
+
+                        
+                        
+                            
+                                <a href="dashboard.html">Dashboard</a>
+                            
+
+                            
+                                <a href="voluntarios.html">Voluntários</a>
+                            
+
+                            
+                                <a href="atividades.html">Atividades</a>
+                            
+
+                            
+                                <a href="transparencia.html">Transparência</a>
+                            
+
+                            
+                                <a href="ponto.html" class="action-button">Registrar Ponto</a>
+                            
+
+                            
+                                <a href="historico.html" class="logout-link">Ver Histórico</a>
+                            
+
+                            
+                            
+                                <a href="chamados.html" class="nav-chamados"><strong>Chamados</strong></a>
+                            
+
+                        
+                        
+
+                        <a href="../sair.html" class="btn btn-secondary">Sair</a>
+
+                    
+                </nav>
+            </div>
+        </div>
+    </header>
+    <main class="main-content">
+        
+            
+        
+
+        
+<div class="container">
+    <div class="card card-historico">
+
+        <div class="card-header">
+            <h1>Chamados de Suporte</h1>
+            <p>Voluntários que não conseguiram registrar o ponto pelo QR Code. Confirme com a pessoa e registre a entrada ou a saída por ela.</p>
+        </div>
+
+        <div class="ponto-status" id="ponto-status"></div>
+
+        <h3 class="chamados-secao">Abertos</h3>
+        <div class="table-container">
+            <table class="tabela-ponto">
+                <thead>
+                    <tr>
+                        <th>Voluntário</th>
+                        <th>Motivo</th>
+                        <th>Aberto em</th>
+                        <th>Registrar ponto</th>
+                    </tr>
+                </thead>
+                <tbody id="abertos-tbody"></tbody>
+            </table>
+        </div>
+        <p class="sem-registros" id="sem-abertos" style="display:none;">Nenhum chamado aberto.</p>
+
+        <h3 class="chamados-secao">Resolvidos recentemente</h3>
+        <div class="table-container">
+            <table class="tabela-ponto">
+                <thead>
+                    <tr>
+                        <th>Voluntário</th>
+                        <th>Motivo</th>
+                        <th>Resolução</th>
+                        <th>Resolvido em</th>
+                    </tr>
+                </thead>
+                <tbody id="resolvidos-tbody"></tbody>
+            </table>
+        </div>
+        <p class="sem-registros" id="sem-resolvidos" style="display:none;">Nenhum chamado resolvido ainda.</p>
+
+        <div class="ponto-links">
+            <a href="historico.html" class="ponto-link"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> Ver histórico de pontos</a>
+        </div>
+
+    </div>
+</div>
+
+
+
+    </main>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Hospital Cajuru</h3>
+                    <p>Conectando corações e transformando vidas através do voluntariado.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Links Rápidos</h3>
+                    <a href="../index.html">Início</a>
+                    <a href="../transparencia.html">Transparência</a>
+                    <a href="../cadastro.html">Fazer Parte</a>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Contatos</h3>
+                    <p> <i class="fa-solid fa-phone"></i> (41) 3320-3000</p>
+                    <p> <i class="fa-solid fa-envelope"></i> voluntariado@cajuru.com.br</p>
+                    <p> <i class="fa-solid fa-location-dot"></i> Av. São José, 300<br>Cristo Rei, Curitiba - PR</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="../static/js/menu.js"></script>
+<script src="../static/demo/demo.js"></script>
+<script src="../static/demo/chamados.js"></script>
+</body>
+</html>

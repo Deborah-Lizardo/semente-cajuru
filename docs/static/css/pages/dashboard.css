@@ -1,0 +1,188 @@
+.dashboard-header {
+    background-color: var(--cor-bege-claro);
+    padding: var(--espacamento-grande) 0;
+    margin-bottom: var(--espacamento-grande);
+}
+
+.dashboard-title {
+    font-size: 2.5rem;
+    color: var(--cor-cinza-texto);
+    margin-bottom: var(--espacamento-pequeno);
+}
+
+.dashboard-subtitle {
+    color: var(--cor-cinza-texto);
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.stats-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--espacamento-medio);
+    margin-bottom: var(--espacamento-grande);
+}
+
+.stat-card {
+    background-color: var(--cor-branco);
+    padding: var(--espacamento-medio);
+    border-radius: var(--border-radius);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.stat-card-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    margin: 0 auto var(--espacamento-pequeno);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--cor-verde-claro);
+    color: var(--cor-verde-tenista);
+    font-size: 1.3rem;
+}
+
+/* As classes green/blue/purple/orange continuam no HTML, mas agora
+   todos os ícones usam o mesmo verde suave: menos cor, leitura mais calma. */
+
+.stat-card-number {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--cor-cinza-texto);
+    margin-bottom: var(--espacamento-pequeno);
+}
+
+.stat-card-label {
+    color: #4b5563;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.dashboard-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: var(--espacamento-grande);
+}
+
+.main-panel {
+    background-color: var(--cor-branco);
+    border-radius: var(--border-radius);
+    padding: var(--espacamento-medio);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.side-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacamento-medio);
+}
+
+.panel-title {
+    font-size: 1.3rem;
+    color: var(--cor-cinza-texto);
+    margin-bottom: var(--espacamento-medio);
+    display: flex;
+    align-items: center;
+}
+
+.panel-title::before {
+    content: '';
+    width: 4px;
+    height: 20px;
+    background-color: var(--cor-verde-tenista);
+    margin-right: var(--espacamento-pequeno);
+}
+
+.activity-item {
+    padding: var(--espacamento-medio);
+    border: 1px solid var(--cor-cinza-claro);
+    border-radius: var(--border-radius);
+    margin-bottom: var(--espacamento-pequeno);
+}
+
+.activity-title {
+    font-weight: 600;
+    color: var(--cor-cinza-texto);
+    margin-bottom: var(--espacamento-pequeno);
+}
+
+.activity-details {
+    font-size: 0.9rem;
+    color: #6b7280;
+}
+
+.quick-actions {
+    background-color: var(--cor-branco);
+    border-radius: var(--border-radius);
+    padding: var(--espacamento-medio);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.quick-actions .btn {
+    width: 100%;
+    margin-bottom: var(--espacamento-pequeno);
+}
+
+@media (max-width: 768px) {
+    .dashboard-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .stats-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .dashboard-title {
+        font-size: 2rem;
+    }
+}
+/* ===== Minhas Estatísticas (Perfil) ===== */
+
+.mini-stats {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.mini-stat {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    grid-template-areas: "icone numero" "icone rotulo";
+    align-items: center;
+    column-gap: 12px;
+    padding: 14px 4px;
+    border-top: 1px solid #eef0f2;
+}
+
+.mini-stat:first-child {
+    border-top: none;
+    padding-top: 0;
+}
+
+.mini-stat i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--cor-verde-claro);
+    color: var(--cor-verde-tenista);
+    grid-area: icone;
+}
+
+.mini-stat-rotulo {
+    grid-area: rotulo;
+    color: #4b5563;
+    font-size: 0.95rem;
+    line-height: 1.3;
+}
+
+.mini-stat-numero {
+    grid-area: numero;
+    color: var(--cor-cinza-texto);
+    font-size: 1.5rem;
+    line-height: 1.2;
+}

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão da Transparência - Admin</title>
+
+    <link rel="stylesheet" href="../static/css/default/reset.css">
+    <link rel="stylesheet" href="../static/css/default/base.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    
+<link rel="stylesheet" href="../static/css/pages/transparencia.css">
+
+    <link rel="stylesheet" href="../static/demo/demo.css">
+</head>
+<body data-demo-papel="admin" data-demo-raiz="..">
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="../index.html" class="logo">
+                <img src="../static/images/logo.svg" alt="Projeto Semente Cajuru" class="logo-icon" />
+                Projeto Semente Cajuru
+                </a>
+                <button type="button" class="menu-toggle" aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menu">
+                    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                </button>
+                <nav class="nav-menu" id="menu-principal">
+                    
+                        
+
+                        
+                        
+                            
+                                <a href="dashboard.html">Dashboard</a>
+                            
+
+                            
+                                <a href="voluntarios.html">Voluntários</a>
+                            
+
+                            
+                                <a href="atividades.html">Atividades</a>
+                            
+
+                            
+                                <a href="transparencia.html"><strong>Transparência</strong></a>
+                            
+
+                            
+                                <a href="ponto.html" class="action-button">Registrar Ponto</a>
+                            
+
+                            
+                                <a href="historico.html" class="logout-link">Ver Histórico</a>
+                            
+
+                            
+                            
+                                <a href="chamados.html" class="nav-chamados">Chamados</a>
+                            
+
+                        
+                        
+
+                        <a href="../sair.html" class="btn btn-secondary">Sair</a>
+
+                    
+                </nav>
+            </div>
+        </div>
+    </header>
+    <main class="main-content">
+        
+            
+        
+
+        
+<div class="container transparencia-page">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 32px;">
+        <div>
+            <h1 style="font-size: 2.5rem; color: var(--cor-cinza-texto); margin-bottom: 8px;">
+                Gestão do Portal da Transparência
+            </h1>
+            <p style="color: var(--cor-cinza-texto);">
+                Atualize os dados que serão exibidos no portal público
+            </p>
+        </div>
+        <button class="btn btn-primary" style="font-size: 1rem;">Salvar Alterações</button>
+    </div>
+
+    <div style="background: linear-gradient(135deg, var(--cor-verde-tenista) 0%, #B4D0C4); padding: 24px; border-radius: 12px; margin-bottom: 32px; border: 1px solid var(--cor-verde-tenista);">
+        <div style="display: flex; align-items: center; justify-content: center; margin-bottom: 16px;">
+            <h2 style="color: var(--cor-cinza-claro); margin: 0; align-items: center; justify-content: center; display: flex;">Visualização Rápida</h2>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; text-align: center;">
+            <div>
+                <div style="font-size: 2rem; font-weight: bold; color: var(--cor-cinza-claro);">547</div>
+                <div style="font-size: 0.9rem; color: var(--cor-cinza-claro);">Voluntários Ativos</div>
+            </div>
+            <div>
+                <div style="font-size: 2rem; font-weight: bold; color: var(--cor-cinza-claro);">15,280</div>
+                <div style="font-size: 0.9rem; color: var(--cor-cinza-claro);">Horas Doadas</div>
+            </div>
+            <div>
+                <div style="font-size: 2rem; font-weight: bold; color: var(--cor-cinza-claro);">R$ 2.8M</div>
+                <div style="font-size: 0.9rem; color: var(--cor-cinza-claro);">Economia Gerada</div>
+            </div>
+            <div>
+                <div style="font-size: 2rem; font-weight: bold; color: var(--cor-cinza-claro);">98.5%</div>
+                <div style="font-size: 0.9rem; color: var(--cor-cinza-claro);">Satisfação</div>
+            </div>
+        </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px;">
+        <div class="card">
+            <div style="display: flex; align-items: center; margin-bottom: 24px;">
+                <span style="font-size: 1.5rem; margin-right: 12px; color: var(--cor-verde-tenista);"><i class="fa-solid fa-chart-simple"></i></i></span>
+                <h2 style="color: var(--cor-verde-tenista); margin: 0;">Estatísticas Principais</h2>
+            </div>
+
+            <form method="POST">
+                <div class="form-group">
+                    <label class="form-label">Total de Voluntários Ativos</label>
+                    <input type="number" class="form-input" value="547" name="total_voluntarios">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Total de Horas Doadas</label>
+                    <input type="number" class="form-input" value="15280" name="total_horas">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Economia Gerada (R$)</label>
+                    <input type="number" class="form-input" value="2800000" name="economia_gerada">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Taxa de Satisfação (%)</label>
+                    <input type="number" step="0.1" class="form-input" value="98.5" name="satisfacao">
+                </div>
+            </form>
+        </div>
+        <div class="card">
+            <div style="display: flex; align-items: center; margin-bottom: 24px;">
+                <span style="font-size: 1.5rem; margin-right: 12px; color: var(--cor-verde-tenista);"><i class="fa-solid fa-chart-simple"></i></i></span>
+                <h2 style="color: var(--cor-verde-tenista); margin: 0;">Métricas de Impacto</h2>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Pacientes Atendidos</label>
+                <input type="number" class="form-input" value="8420" name="pacientes_atendidos">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Redução no Tempo de Permanência (%)</label>
+                <input type="number" class="form-input" value="18" name="reducao_tempo">
+            </div>
+            <div style="border: 2px dashed var(--cor-cinza-claro); border-radius: 8px; padding: 24px; text-align: center; margin-top: 16px;">
+                <div style="font-size: 2rem; margin-bottom: 8px;color: var(--cor-verde-tenista)"><i class="fa-regular fa-folder"></i></div>
+                <p style="color: var(--cor-cinza-texto); margin-bottom: 8px; font-size: 0.9rem;">
+                    Upload de relatórios complementares
+                </p>
+                <button class="btn btn-secondary">Selecionar arquivos</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="card" style="margin-top: 32px;">
+        <h2 style="color: var(--cor-verde-tenista); margin-bottom: 16px;">Instruções Importantes</h2>
+        
+        <div style="display: flex; flex-direction: column; gap: 16px; font-size: 1rem; color: var(--cor-cinza-texto);">
+            <div style="display: flex; align-items: start;">
+                <div style="width: 8px; height: 8px; background-color: var(--cor-verde-tenista); border-radius: 50%; margin-right: 12px; margin-top: 6px;"></div>
+                <p>
+                    <strong>Economia Gerada:</strong> Calculada com base no salário médio de profissionais 
+                    equivalentes multiplicado pelas horas de voluntariado.
+                </p>
+            </div>
+            
+            <div style="display: flex; align-items: start;">
+                <div style="width: 8px; height: 8px; background-color: var(--cor-verde-tenista); border-radius: 50%; margin-right: 12px; margin-top: 6px;"></div>
+                <p>
+                    <strong>Validação de Dados:</strong> Todos os dados são auditados trimestralmente. 
+                    Certifique-se de que as informações estão corretas antes de salvar.
+                </p>
+            </div>
+            
+            <div style="display: flex; align-items: start;">
+                <div style="width: 8px; height: 8px; background-color: var(--cor-verde-tenista); border-radius: 50%; margin-right: 12px; margin-top: 6px;"></div>
+                <p>
+                    <strong>Atualização Recomendada:</strong> Atualize os dados mensalmente para manter 
+                    a transparência em dia.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="card" style="margin-top: 32px;">
+        <h2 style="color: var(--cor-verde-tenista); margin-bottom: 16px;">Últimas Alterações</h2>
+        
+        <div style="display: flex; flex-direction: column; gap: 12px; font-size: 1rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--cor-cinza-claro);">
+                <span style="color: var(--cor-cinza-texto);"><i class="fa-regular fa-bell"></i> Total de voluntários atualizado para 547</span>
+                <span style="color: #6b7280;">15/01/2025 - 09:30</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--cor-cinza-claro);">
+                <span style="color: var(--cor-cinza-texto);"><i class="fa-regular fa-bell"></i> Dados de dezembro 2024 inseridos</span>
+                <span style="color: #6b7280;">02/01/2025 - 14:15</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0;">
+                <span style="color: var(--cor-cinza-texto);"><i class="fa-regular fa-bell"></i> Taxa de satisfação atualizada</span>
+                <span style="color: #6b7280;">28/12/2024 - 16:45</span>
+            </div>
+        </div>
+    </div>
+</div>a
+
+    </main>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Hospital Cajuru</h3>
+                    <p>Conectando corações e transformando vidas através do voluntariado.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Links Rápidos</h3>
+                    <a href="../index.html">Início</a>
+                    <a href="../transparencia.html">Transparência</a>
+                    <a href="../cadastro.html">Fazer Parte</a>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Contatos</h3>
+                    <p> <i class="fa-solid fa-phone"></i> (41) 3320-3000</p>
+                    <p> <i class="fa-solid fa-envelope"></i> voluntariado@cajuru.com.br</p>
+                    <p> <i class="fa-solid fa-location-dot"></i> Av. São José, 300<br>Cristo Rei, Curitiba - PR</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="../static/js/menu.js"></script>
+<script src="../static/demo/demo.js"></script>
+</body>
+</html>

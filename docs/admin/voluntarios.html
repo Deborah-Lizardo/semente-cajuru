@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão de Voluntários - Admin</title>
+
+    <link rel="stylesheet" href="../static/css/default/reset.css">
+    <link rel="stylesheet" href="../static/css/default/base.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    
+<link rel="stylesheet" href="../static/css/pages/volunteer.css">
+
+    <link rel="stylesheet" href="../static/demo/demo.css">
+</head>
+<body data-demo-papel="admin" data-demo-raiz="..">
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="../index.html" class="logo">
+                <img src="../static/images/logo.svg" alt="Projeto Semente Cajuru" class="logo-icon" />
+                Projeto Semente Cajuru
+                </a>
+                <button type="button" class="menu-toggle" aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menu">
+                    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                </button>
+                <nav class="nav-menu" id="menu-principal">
+                    
+                        
+
+                        
+                        
+                            
+                                <a href="dashboard.html">Dashboard</a>
+                            
+
+                            
+                                <a href="voluntarios.html"><strong>Voluntários</strong></a>
+                            
+
+                            
+                                <a href="atividades.html">Atividades</a>
+                            
+
+                            
+                                <a href="transparencia.html">Transparência</a>
+                            
+
+                            
+                                <a href="ponto.html" class="action-button">Registrar Ponto</a>
+                            
+
+                            
+                                <a href="historico.html" class="logout-link">Ver Histórico</a>
+                            
+
+                            
+                            
+                                <a href="chamados.html" class="nav-chamados">Chamados</a>
+                            
+
+                        
+                        
+
+                        <a href="../sair.html" class="btn btn-secondary">Sair</a>
+
+                    
+                </nav>
+            </div>
+        </div>
+    </header>
+    <main class="main-content">
+        
+            
+        
+
+        
+    <div class="volunteer-container">
+        <div class="page-header">
+            <div>
+                <h1>Gestão de Voluntários</h1>
+                <p>Gerencie todos os voluntários do programa</p>
+            </div>
+        </div>
+
+        <div class="volunteer-cards-grid">
+            <div class="card center">
+                <div class="card-icon icon-total"><i class="fa-solid fa-users"></i></div>
+                <div class="card-number">12</div>
+                <div class="card-label">Total de Voluntários</div>
+            </div>
+            
+            <div class="card center">
+                <div class="card-icon icon-ativo"><i class="fa-regular fa-handshake"></i></div>
+                <div class="card-number">6</div>
+                <div class="card-label">Voluntários Ativos</div>
+            </div>
+            
+            <div class="card center">
+                <div class="card-icon icon-pendente"><i class="fa-solid fa-business-time"></i></div>
+                <div class="card-number">0</div>
+                <div class="card-label">Aguardando Aprovação</div>
+            </div>
+        </div>
+
+        <div class="card filtros">
+            <div>
+                <input type="text" placeholder="Buscar por nome" class="form-input">
+                <select class="form-select">
+                    <option>Todos os Status</option>
+                    <option>Ativo</option>
+                    <option>Inativo</option>
+                    <option>Pendente</option>
+                </select>
+                <select class="form-select">
+                        <option value="">Selecione uma área</option>
+                        <option value="Acompanhamento de pacientes">Acompanhamento de pacientes</option>
+                        <option value="Acolhimento e escuta solidária">Acolhimento e escuta solidária</option>
+                        <option value="Orientação a pacientes e familiares">Orientação a pacientes e familiares</option>
+                        <option value="Atividades com pacientes">Atividades com pacientes</option>
+                        <option value="Música e arte no hospital">Música e arte no hospital</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="card tabela">
+            <div style="overflow-x: auto;">
+                <table class="volunteer-table">
+                    <thead>
+                        <tr>
+                            <th>Voluntário</th>
+                            <th>Contato</th>
+                            <th>Área</th>
+                            <th>Status</th>
+                            <th>Horas</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+                        <tr>
+                            <td>
+                                <div class="voluntario-info">
+                                    <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                                    <div>
+                                        <div class="nome">Maria Silva Santos</div>
+                                        <div class="id">ID: 1</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="contato">
+                                <div><i class="fa-solid fa-at"></i> maria.silva@email.com</div>
+                                <div><i class="fa-solid fa-phone"></i> (41) 99999-1111</div>
+                            </td>
+                            <td>
+                                <span class="badge-area">Acompanhamento</span>
+                            </td>
+                            <td>
+                                <span class="badge-status ativo">
+                                    Ativo
+                                </span>
+                            </td>
+                            <td>
+                                <div class="horas">
+                                    <span><i class="fa-solid fa-clock"></i></span>
+                                    <span>145h</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="acoes">
+                                    <button class="btn ver">Ver</button>
+                                    <button class="btn editar">Editar</button>
+                                </div>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td>
+                                <div class="voluntario-info">
+                                    <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                                    <div>
+                                        <div class="nome">João Pedro Oliveira</div>
+                                        <div class="id">ID: 2</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="contato">
+                                <div><i class="fa-solid fa-at"></i> joao.pedro@email.com</div>
+                                <div><i class="fa-solid fa-phone"></i> (41) 99999-2222</div>
+                            </td>
+                            <td>
+                                <span class="badge-area">Recreação</span>
+                            </td>
+                            <td>
+                                <span class="badge-status ativo">
+                                    Ativo
+                                </span>
+                            </td>
+                            <td>
+                                <div class="horas">
+                                    <span><i class="fa-solid fa-clock"></i></span>
+                                    <span>89h</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="acoes">
+                                    <button class="btn ver">Ver</button>
+                                    <button class="btn editar">Editar</button>
+                                </div>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td>
+                                <div class="voluntario-info">
+                                    <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                                    <div>
+                                        <div class="nome">Lena Müller</div>
+                                        <div class="id">ID: 3</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="contato">
+                                <div><i class="fa-solid fa-at"></i> lena.mueller@email.com</div>
+                                <div><i class="fa-solid fa-phone"></i> (41) 99999-3333</div>
+                            </td>
+                            <td>
+                                <span class="badge-area">Acompanhamento de pacientes</span>
+                            </td>
+                            <td>
+                                <span class="badge-status ativo">
+                                    Ativo
+                                </span>
+                            </td>
+                            <td>
+                                <div class="horas">
+                                    <span><i class="fa-solid fa-clock"></i></span>
+                                    <span>120h</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="acoes">
+                                    <button class="btn ver">Ver</button>
+                                    <button class="btn editar">Editar</button>
+                                </div>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td>
+                                <div class="voluntario-info">
+                                    <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                                    <div>
+                                        <div class="nome">Maximilian Schmidt</div>
+                                        <div class="id">ID: 4</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="contato">
+                                <div><i class="fa-solid fa-at"></i> maximilian.schmidt@email.com</div>
+                                <div><i class="fa-solid fa-phone"></i> (41) 99999-4444</div>
+                            </td>
+                            <td>
+                                <span class="badge-area">Acolhimento e escuta solidária</span>
+                            </td>
+                            <td>
+                                <span class="badge-status inativo">
+                                    Pendente
+                                </span>
+                            </td>
+                            <td>
+                                <div class="horas">
+                                    <span><i class="fa-solid fa-clock"></i></span>
+                                    <span>15h</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="acoes">
+                                    <button class="btn ver">Ver</button>
+                                    <button class="btn editar">Editar</button>
+                                </div>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td>
+                                <div class="voluntario-info">
+                                    <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                                    <div>
+                                        <div class="nome">Anna Becker</div>
+                                        <div class="id">ID: 5</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="contato">
+                                <div><i class="fa-solid fa-at"></i> anna.becker@email.com</div>
+                                <div><i class="fa-solid fa-phone"></i> (41) 99999-5555</div>
+                            </td>
+                            <td>
+                                <span class="badge-area">Orientação a pacientes e familiares</span>
+                            </td>
+                            <td>
+                                <span class="badge-status inativo">
+                                    Inativo
+                                </span>
+                            </td>
+                            <td>
+                                <div class="horas">
+                                    <span><i class="fa-solid fa-clock"></i></span>
+                                    <span>40h</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="acoes">
+                                    <button class="btn ver">Ver</button>
+                                    <button class="btn editar">Editar</button>
+                                </div>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td>
+                                <div class="voluntario-info">
+                                    <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                                    <div>
+                                        <div class="nome">Felix Wagner</div>
+                                        <div class="id">ID: 6</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="contato">
+                                <div><i class="fa-solid fa-at"></i> felix.wagner@email.com</div>
+                                <div><i class="fa-solid fa-phone"></i> (41) 99999-6666</div>
+                            </td>
+                            <td>
+                                <span class="badge-area">Atividades com pacientes</span>
+                            </td>
+                            <td>
+                                <span class="badge-status ativo">
+                                    Ativo
+                                </span>
+                            </td>
+                            <td>
+                                <div class="horas">
+                                    <span><i class="fa-solid fa-clock"></i></span>
+                                    <span>90h</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="acoes">
+                                    <button class="btn ver">Ver</button>
+                                    <button class="btn editar">Editar</button>
+                                </div>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td>
+                                <div class="voluntario-info">
+                                    <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                                    <div>
+                                        <div class="nome">Sophie Fischer</div>
+                                        <div class="id">ID: 7</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="contato">
+                                <div><i class="fa-solid fa-at"></i> sophie.fischer@email.com</div>
+                                <div><i class="fa-solid fa-phone"></i> (41) 99999-7777</div>
+                            </td>
+                            <td>
+                                <span class="badge-area">Música e arte no hospital</span>
+                            </td>
+                            <td>
+                                <span class="badge-status inativo">
+                                    Pendente
+                                </span>
+                            </td>
+                            <td>
+                                <div class="horas">
+                                    <span><i class="fa-solid fa-clock"></i></span>
+                                    <span>5h</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="acoes">
+                                    <button class="btn ver">Ver</button>
+                                    <button class="btn editar">Editar</button>
+                                </div>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td>
+                                <div class="voluntario-info">
+                                    <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                                    <div>
+                                        <div class="nome">Paul Weber</div>
+                                        <div class="id">ID: 8</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="contato">
+                                <div><i class="fa-solid fa-at"></i> paul.weber@email.com</div>
+                                <div><i class="fa-solid fa-phone"></i> (41) 99999-8888</div>
+                            </td>
+                            <td>
+                                <span class="badge-area">Acompanhamento de pacientes</span>
+                            </td>
+                            <td>
+                                <span class="badge-status inativo">
+                                    Inativo
+                                </span>
+                            </td>
+                            <td>
+                                <div class="horas">
+                                    <span><i class="fa-solid fa-clock"></i></span>
+                                    <span>60h</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="acoes">
+                                    <button class="btn ver">Ver</button>
+                                    <button class="btn editar">Editar</button>
+                                </div>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td>
+                                <div class="voluntario-info">
+                                    <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                                    <div>
+                                        <div class="nome">Mia Hoffmann</div>
+                                        <div class="id">ID: 9</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="contato">
+                                <div><i class="fa-solid fa-at"></i> mia.hoffmann@email.com</div>
+                                <div><i class="fa-solid fa-phone"></i> (41) 99999-9999</div>
+                            </td>
+                            <td>
+                                <span class="badge-area">Atividades com pacientes</span>
+                            </td>
+                            <td>
+                                <span class="badge-status ativo">
+                                    Ativo
+                                </span>
+                            </td>
+                            <td>
+                                <div class="horas">
+                                    <span><i class="fa-solid fa-clock"></i></span>
+                                    <span>110h</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="acoes">
+                                    <button class="btn ver">Ver</button>
+                                    <button class="btn editar">Editar</button>
+                                </div>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td>
+                                <div class="voluntario-info">
+                                    <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                                    <div>
+                                        <div class="nome">Jonas Schäfer</div>
+                                        <div class="id">ID: 10</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="contato">
+                                <div><i class="fa-solid fa-at"></i> jonas.schaefer@email.com</div>
+                                <div><i class="fa-solid fa-phone"></i> (41) 99999-1010</div>
+                            </td>
+                            <td>
+                                <span class="badge-area">Orientação a pacientes e familiares</span>
+                            </td>
+                            <td>
+                                <span class="badge-status ativo">
+                                    Ativo
+                                </span>
+                            </td>
+                            <td>
+                                <div class="horas">
+                                    <span><i class="fa-solid fa-clock"></i></span>
+                                    <span>80h</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="acoes">
+                                    <button class="btn ver">Ver</button>
+                                    <button class="btn editar">Editar</button>
+                                </div>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td>
+                                <div class="voluntario-info">
+                                    <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                                    <div>
+                                        <div class="nome">Laura Braun</div>
+                                        <div class="id">ID: 11</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="contato">
+                                <div><i class="fa-solid fa-at"></i> laura.braun@email.com</div>
+                                <div><i class="fa-solid fa-phone"></i> (41) 99999-1112</div>
+                            </td>
+                            <td>
+                                <span class="badge-area">Acolhimento e escuta solidária</span>
+                            </td>
+                            <td>
+                                <span class="badge-status inativo">
+                                    Inativo
+                                </span>
+                            </td>
+                            <td>
+                                <div class="horas">
+                                    <span><i class="fa-solid fa-clock"></i></span>
+                                    <span>30h</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="acoes">
+                                    <button class="btn ver">Ver</button>
+                                    <button class="btn editar">Editar</button>
+                                </div>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td>
+                                <div class="voluntario-info">
+                                    <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                                    <div>
+                                        <div class="nome">Niklas Koch</div>
+                                        <div class="id">ID: 12</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="contato">
+                                <div><i class="fa-solid fa-at"></i> niklas.koch@email.com</div>
+                                <div><i class="fa-solid fa-phone"></i> (41) 99999-1314</div>
+                            </td>
+                            <td>
+                                <span class="badge-area">Música e arte no hospital</span>
+                            </td>
+                            <td>
+                                <span class="badge-status inativo">
+                                    Pendente
+                                </span>
+                            </td>
+                            <td>
+                                <div class="horas">
+                                    <span><i class="fa-solid fa-clock"></i></span>
+                                    <span>10h</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="acoes">
+                                    <button class="btn ver">Ver</button>
+                                    <button class="btn editar">Editar</button>
+                                </div>
+                            </td>
+                        </tr>
+                        
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    </main>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Hospital Cajuru</h3>
+                    <p>Conectando corações e transformando vidas através do voluntariado.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Links Rápidos</h3>
+                    <a href="../index.html">Início</a>
+                    <a href="../transparencia.html">Transparência</a>
+                    <a href="../cadastro.html">Fazer Parte</a>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Contatos</h3>
+                    <p> <i class="fa-solid fa-phone"></i> (41) 3320-3000</p>
+                    <p> <i class="fa-solid fa-envelope"></i> voluntariado@cajuru.com.br</p>
+                    <p> <i class="fa-solid fa-location-dot"></i> Av. São José, 300<br>Cristo Rei, Curitiba - PR</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="../static/js/menu.js"></script>
+<script src="../static/demo/demo.js"></script>
+</body>
+</html>

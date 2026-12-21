@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bater Ponto - Controle de Ponto</title>
+
+    <link rel="stylesheet" href="../static/css/default/reset.css">
+    <link rel="stylesheet" href="../static/css/default/base.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    
+<link rel="stylesheet" href="../static/css/pages/attendance.css">
+
+    <link rel="stylesheet" href="../static/demo/demo.css">
+</head>
+<body data-demo-papel="admin" data-demo-raiz="..">
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="../index.html" class="logo">
+                <img src="../static/images/logo.svg" alt="Projeto Semente Cajuru" class="logo-icon" />
+                Projeto Semente Cajuru
+                </a>
+                <button type="button" class="menu-toggle" aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menu">
+                    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                </button>
+                <nav class="nav-menu" id="menu-principal">
+                    
+                        
+
+                        
+                        
+                            
+                                <a href="dashboard.html">Dashboard</a>
+                            
+
+                            
+                                <a href="voluntarios.html">Voluntários</a>
+                            
+
+                            
+                                <a href="atividades.html">Atividades</a>
+                            
+
+                            
+                                <a href="transparencia.html">Transparência</a>
+                            
+
+                            
+                                <a href="ponto.html" class="action-button"><strong>Registrar Ponto</strong></a>
+                            
+
+                            
+                                <a href="historico.html" class="logout-link">Ver Histórico</a>
+                            
+
+                            
+                            
+                                <a href="chamados.html" class="nav-chamados">Chamados</a>
+                            
+
+                        
+                        
+
+                        <a href="../sair.html" class="btn btn-secondary">Sair</a>
+
+                    
+                </nav>
+            </div>
+        </div>
+    </header>
+    <main class="main-content">
+        
+            
+        
+
+        
+<div class="container">
+    <div class="card card-ponto">
+
+        <div class="card-header">
+            <h1>Bater Ponto</h1>
+            <p>Registre sua entrada ou saída lendo o QR Code abaixo com o celular.</p>
+        </div>
+
+        <div class="ponto-hora">
+            <i class="fa-regular fa-clock" aria-hidden="true"></i> Agora: <span id="relogio"></span>
+        </div>
+
+        <div class="ponto-info">
+            <p>Olá, <strong><span data-demo="nome"></span></strong>!</p>
+        </div>
+
+        <div class="ponto-qr">
+            <h3>Escaneie para registrar seu ponto:</h3>
+            <div class="qr-code-box">
+                <div id="qr-demo" role="img" aria-label="QR Code de Ponto"></div>
+            </div>
+            <small id="qr-validade">O QR Code vale por 5 minutos.</small>
+            <button type="button" class="btn btn-primary" id="btn-simular-qr">Simular leitura do QR Code</button>
+            <small class="demo-nota">Na versão real, o celular lê o QR Code e abre o link com o token.</small>
+        </div>
+
+        <div class="ponto-status" id="ponto-status"></div>
+
+        
+        <div class="suporte-box">
+            <h3><i class="fa-solid fa-headset" aria-hidden="true"></i> Chamados de suporte</h3>
+            <p>Quando o QR Code falha, os voluntários abrem chamados e você registra o ponto por eles.</p>
+            <a href="chamados.html" class="ponto-link">Ver chamados</a>
+        </div>
+        
+
+        <div>
+            <h3>Últimos registros</h3>
+            <div class="table-container">
+                <table class="tabela-ponto">
+                    <thead>
+                        <tr>
+                            <th>Voluntário</th>
+                            <th>Tipo</th>
+                            <th>Data e Hora</th>
+                        </tr>
+                    </thead>
+                    <tbody id="registros-tbody"></tbody>
+                </table>
+            </div>
+            <p class="sem-registros" id="sem-registros" style="display:none;">Nenhum registro de ponto encontrado.</p>
+        </div>
+
+        <div class="ponto-links">
+            <a href="historico.html" class="ponto-link"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> Ver histórico completo</a>
+        </div>
+
+    </div>
+</div>
+
+
+
+    </main>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Hospital Cajuru</h3>
+                    <p>Conectando corações e transformando vidas através do voluntariado.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Links Rápidos</h3>
+                    <a href="../index.html">Início</a>
+                    <a href="../transparencia.html">Transparência</a>
+                    <a href="../cadastro.html">Fazer Parte</a>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Contatos</h3>
+                    <p> <i class="fa-solid fa-phone"></i> (41) 3320-3000</p>
+                    <p> <i class="fa-solid fa-envelope"></i> voluntariado@cajuru.com.br</p>
+                    <p> <i class="fa-solid fa-location-dot"></i> Av. São José, 300<br>Cristo Rei, Curitiba - PR</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="../static/js/menu.js"></script>
+<script src="../static/demo/demo.js"></script>
+<script src="../static/demo/qrcode.js"></script>
+<script src="../static/demo/ponto.js"></script>
+</body>
+</html>

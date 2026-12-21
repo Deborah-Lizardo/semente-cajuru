@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comunicação - Voluntário</title>
+
+    <link rel="stylesheet" href="../static/css/default/reset.css">
+    <link rel="stylesheet" href="../static/css/default/base.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    
+<link rel="stylesheet" href="../static/css/pages/comunicacao.css">
+
+    <link rel="stylesheet" href="../static/demo/demo.css">
+</head>
+<body data-demo-papel="voluntario" data-demo-raiz="..">
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="../index.html" class="logo">
+                <img src="../static/images/logo.svg" alt="Projeto Semente Cajuru" class="logo-icon" />
+                Projeto Semente Cajuru
+                </a>
+                <button type="button" class="menu-toggle" aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menu">
+                    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                </button>
+                <nav class="nav-menu" id="menu-principal">
+                    
+                        
+
+                        
+                        
+                            
+                                <a href="dashboard.html">Dashboard</a>
+                            
+
+                            
+                                <a href="comunicacao.html"><strong>Comunicação</strong></a>
+                            
+
+                            
+                                <a href="perfil.html">Meu Perfil</a>
+                            
+
+                            
+                                <a href="ponto.html" class="action-button">Registrar Ponto</a>
+                            
+                        
+
+                        <a href="../sair.html" class="btn btn-secondary">Sair</a>
+
+                    
+                </nav>
+            </div>
+        </div>
+    </header>
+    <main class="main-content">
+        
+            
+        
+
+        
+<div class="container">
+    <!-- Header -->
+    <div style="text-align: center; padding: 40px 0; margin-bottom: 32px;">
+        <h1 style="font-size: 2.5rem; color: var(--cor-cinza-texto); margin-bottom: 16px;">
+            Central de Comunicação
+        </h1>
+        <p style="color: var(--cor-cinza-texto); font-size: 1.1rem;">
+            Fique por dentro de todos os avisos, novidades e informações importantes
+        </p>
+    </div>
+
+    <!-- Filtros -->
+    <div class="card" style="margin-bottom: 32px;">
+        <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+            <button class="btn btn-primary">Todos os avisos</button>
+            <button class="btn btn-secondary">Alta prioridade</button>
+            <button class="btn btn-secondary">Informativo</button>
+        </div>
+    </div>
+
+    <!-- Lista de Avisos -->
+    <div style="display: flex; flex-direction: column; gap: 24px;">
+        
+        
+        <article class="card aviso aviso-info">
+            <div class="aviso-topo">
+                <span class="aviso-icone" aria-hidden="true">
+                    <i class="fa-solid fa-circle-info"></i>
+                </span>
+                <h3 class="aviso-titulo">Nova Área de Recreação Inaugurada</h3>
+                <span class="aviso-etiqueta">Informativo</span>
+            </div>
+
+            <p class="aviso-texto">Temos o prazer de anunciar a inauguração da nova área de recreação no 2º andar.</p>
+
+            <div class="aviso-data">
+                <i class="fa-regular fa-calendar" aria-hidden="true"></i> 15/01/2025
+            </div>
+        </article>
+        
+        
+        <article class="card aviso aviso-importante">
+            <div class="aviso-topo">
+                <span class="aviso-icone" aria-hidden="true">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </span>
+                <h3 class="aviso-titulo">Alteração nos Horários de Acesso</h3>
+                <span class="aviso-etiqueta">Importante</span>
+            </div>
+
+            <p class="aviso-texto">A partir de segunda-feira (20/01), os horários de acesso serão alterados.</p>
+
+            <div class="aviso-data">
+                <i class="fa-regular fa-calendar" aria-hidden="true"></i> 14/01/2025
+            </div>
+        </article>
+        
+    </div>
+
+    <!-- Contato de Emergência -->
+    <div class="card" style="background-color: #fef2f2; border: 1px solid var(--cor-erro); margin-top: 32px;">
+        <div style="display: flex; align-items: center; margin-bottom: 12px;">
+            <span style="font-size: 1.5rem; margin-right: 12px;"><i class="fa-solid fa-circle-exclamation" style="color: var(--cor-erro);" aria-hidden="true"></i></span>
+            <h3 style="color: var(--cor-erro); margin: 0;">Contato de Emergência</h3>
+        </div>
+        <p style="color: var(--cor-erro); margin-bottom: 8px;">
+            Em caso de situações urgentes durante suas atividades voluntárias:
+        </p>
+        <div style="color: var(--cor-erro); font-weight: 600;">
+            <i class="fa-solid fa-phone" aria-hidden="true"></i> Ramal interno: 2050 | <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp: (41) 99999-0000
+        </div>
+    </div>
+</div>
+
+    </main>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Hospital Cajuru</h3>
+                    <p>Conectando corações e transformando vidas através do voluntariado.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Links Rápidos</h3>
+                    <a href="../index.html">Início</a>
+                    <a href="../transparencia.html">Transparência</a>
+                    <a href="../cadastro.html">Fazer Parte</a>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Contatos</h3>
+                    <p> <i class="fa-solid fa-phone"></i> (41) 3320-3000</p>
+                    <p> <i class="fa-solid fa-envelope"></i> voluntariado@cajuru.com.br</p>
+                    <p> <i class="fa-solid fa-location-dot"></i> Av. São José, 300<br>Cristo Rei, Curitiba - PR</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="../static/js/menu.js"></script>
+<script src="../static/demo/demo.js"></script>
+</body>
+</html>

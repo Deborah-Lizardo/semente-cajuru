@@ -1,0 +1,324 @@
+:root {
+    --cor-branco: #ffffff;
+    --cor-bege-claro: #f8f6f3;
+    --cor-verde-tenista: #52996a;
+    --cor-verde-t-clara: #85c394;
+    --cor-verde-admin-clara: #B4D0C4;
+    --cor-verde-claro: #dcfce7;
+    --cor-cinza-texto: #374151;
+    --cor-cinza-claro: #f3f4f6;
+    --cor-erro: #dc2626;
+    --cor-sucesso: #16a34a;
+    --container-max: 1200px;
+    --border-radius: 12px;
+    --espacamento-pequeno: 8px;
+    --espacamento-medio: 16px;
+    --espacamento-grande: 32px;
+}
+
+body {
+    background-color: var(--cor-branco);
+    color: var(--cor-cinza-texto);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 var(--espacamento-medio);
+}
+
+.header {
+    background-color: var(--cor-branco);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--espacamento-pequeno) 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: var(--cor-verde-t-clara);
+    flex-shrink: 0;
+    white-space: nowrap;           /* nome do projeto sempre em uma linha */
+}
+
+.logo-icon {
+    width: 80px;
+    height: 90px;
+    margin-right: var(--espacamento-pequeno);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-menu {
+    display: flex;
+    gap: clamp(12px, 2vw, 32px);   /* o espaço diminui junto com a janela */
+    align-items: center;
+}
+
+/* Menu do admin tem 8 links: espaço menor para caber ao lado do logo */
+.nav-menu:has(> :nth-child(7)) {
+    gap: 12px;
+}
+
+.nav-menu a {
+    white-space: nowrap;           /* "Registrar Ponto" nunca quebra em duas linhas */
+}
+
+.nav-menu a {
+    color: var(--cor-cinza-texto);
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+    color: var(--cor-verde-tenista);
+}
+
+.btn {
+    padding: 8px 20px;
+    white-space: nowrap;           /* texto do botão sempre em uma linha */
+    border-radius: var(--border-radius);
+    font-weight: 600;
+    text-align: center;
+    display: inline-block;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background-color: var(--cor-verde-t-clara);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #166534;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--cor-verde-tenista);
+    border: 2px solid var(--cor-verde-tenista);
+}
+
+.btn-secondary:hover {
+    background-color: var(--cor-verde-tenista);
+    color: var(--cor-branco);
+}
+
+.main-content {
+    flex: 1;
+    margin-top: 80px; 
+    padding: var(--espacamento-grande) 0;
+}
+
+
+.footer {
+    background-color: var(--cor-bege-claro);
+    padding: var(--espacamento-pequeno) 0;
+    margin-top: auto;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--espacamento-grande);
+}
+
+.footer-section h3 {
+    color: var(--cor-verde-tenista);
+    margin-bottom: var(--espacamento-medio);
+}
+
+.footer-section p,
+.footer-section a {
+    color: var(--cor-cinza-texto);
+    margin-bottom: var(--espacamento-pequeno);
+}
+
+.footer-section a:hover {
+    color: var(--cor-verde-tenista);
+}
+
+.form-group {
+    margin-bottom: var(--espacamento-medio);
+}
+
+.form-label {
+    display: block;
+    margin-bottom: var(--espacamento-pequeno);
+    font-weight: 500;
+    color: var(--cor-cinza-texto);
+}
+
+.form-input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid var(--cor-cinza-claro);
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.form-input:focus {
+    border-color: var(--cor-verde-tenista);
+}
+
+.form-textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.alert {
+    padding: var(--espacamento-medio);
+    border-radius: var(--border-radius);
+    margin-bottom: var(--espacamento-medio);
+}
+
+.alert-success {
+    background-color: var(--cor-verde-claro);
+    color: var(--cor-sucesso);
+    border: 1px solid var(--cor-sucesso);
+}
+
+.alert-error {
+    background-color: #fef2f2;
+    color: var(--cor-erro);
+    border: 1px solid var(--cor-erro);
+}
+
+.card {
+    background-color: var(--cor-branco);
+    border-radius: var(--border-radius);
+    padding: var(--espacamento-medio);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    margin-bottom: var(--espacamento-medio);
+}
+
+@media (max-width: 768px) {
+    .header-content {
+        padding: var(--espacamento-pequeno) 0;
+    }
+    
+    .main-content {
+        margin-top: 60px;
+        padding: var(--espacamento-medio) 0;
+    }
+    
+    .container {
+        padding: 0 var(--espacamento-pequeno);
+    }
+}
+/* Número de chamados abertos no menu do administrador */
+.nav-badge {
+    display: inline-block;
+    min-width: 20px;
+    margin-left: 4px;
+    padding: 1px 6px;
+    border-radius: 10px;
+    background-color: var(--cor-erro);
+    color: var(--cor-branco);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* ===== Menu recolhido (botão de menu) =====
+   O static/js/menu.js liga a classe .menu-compacto quando os links não cabem
+   ao lado do logo, em qualquer largura de janela. */
+
+.header-content {
+    position: relative;
+    gap: var(--espacamento-medio);
+}
+
+.menu-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border: 2px solid var(--cor-verde-tenista);
+    border-radius: var(--border-radius);
+    background-color: var(--cor-branco);
+    color: var(--cor-verde-tenista);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.menu-toggle:hover,
+.menu-aberto .menu-toggle {
+    background-color: var(--cor-verde-tenista);
+    color: var(--cor-branco);
+}
+
+.menu-compacto .menu-toggle {
+    display: inline-flex;
+}
+
+.menu-compacto .nav-menu {
+    display: none;
+}
+
+.menu-compacto.menu-aberto .nav-menu {
+    display: flex;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    min-width: 240px;
+    padding: var(--espacamento-medio);
+    background-color: var(--cor-branco);
+    border-radius: 0 0 var(--border-radius) var(--border-radius);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+}
+
+.menu-compacto.menu-aberto .nav-menu a {
+    padding: 8px 12px;
+    border-radius: 8px;
+}
+
+.menu-compacto.menu-aberto .nav-menu a:not(.btn):hover {
+    background-color: var(--cor-bege-claro);
+}
+
+.menu-compacto.menu-aberto .nav-menu .btn {
+    margin-top: var(--espacamento-pequeno);
+    text-align: center;
+}
+
+/* Logo um pouco menor em janelas médias */
+@media (max-width: 1100px) {
+    .logo {
+        font-size: 1.2rem;
+    }
+
+    .logo-icon {
+        width: 64px;
+        height: 72px;
+    }
+}
