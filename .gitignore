@@ -1,8 +1,22 @@
+# Senhas e configurações locais
+.env
 
-.bolt/
-.idea/
+# Python
 __pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node
 node_backend/node_modules/
-node_backend/package-lock.json
-node_backend/package.json
+
+# Editores
+.idea/
+.vscode/
+.bolt/
+
+# Outros
 *.log
+
+# Configuração da ESP32 (senha do Wi-Fi e do broker)
+hardware/esp32/config.py
