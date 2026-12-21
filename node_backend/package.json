@@ -1,0 +1,19 @@
+{
+  "name": "semente-cajuru-node-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API em Node.js para registrar ponto (entrada/saída) e consultar o histórico no MySQL",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.0.0",
+    "express": "^5.1.0",
+    "mysql2": "^3.11.0"
+  }
+}
