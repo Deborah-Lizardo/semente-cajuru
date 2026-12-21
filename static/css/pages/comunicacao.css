@@ -1,0 +1,72 @@
+/* ===== Avisos (Comunicação) ===== */
+
+.aviso {
+    border-left: 4px solid var(--cor-verde-tenista);
+    padding: var(--espacamento-grande);
+}
+
+.aviso-importante {
+    border-left-color: var(--cor-erro);
+}
+
+.aviso-topo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.aviso-icone {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--cor-verde-claro);
+    color: var(--cor-verde-tenista);
+    font-size: 1.1rem;
+}
+
+.aviso-importante .aviso-icone {
+    background-color: #fee2e2;
+    color: var(--cor-erro);
+}
+
+.aviso-titulo {
+    flex: 1;
+    margin: 0;
+    color: var(--cor-cinza-texto);
+    font-size: 1.2rem;
+    line-height: 1.3;
+}
+
+/* Etiqueta separada do título, encostada à direita */
+.aviso-etiqueta {
+    flex-shrink: 0;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    background-color: var(--cor-verde-claro);
+    color: #166534;
+}
+
+.aviso-importante .aviso-etiqueta {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.aviso-texto {
+    margin: 0 0 12px 52px;          /* alinhado com o título, não com o ícone */
+    color: var(--cor-cinza-texto);
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+.aviso-data {
+    margin-left: 52px;
+    color: #6b7280;
+    font-size: 0.9rem;
+}

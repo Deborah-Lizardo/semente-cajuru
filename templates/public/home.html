@@ -58,7 +58,7 @@
     <div class="container">
         <div class="stats-grid">
             <div class="stat-item">
-                <div class="stat-number">350+</div>
+                <div class="stat-number">400+</div>
                 <div class="stat-label">Voluntários Ativos</div>
             </div>
             <div class="stat-item">
@@ -132,6 +132,142 @@
                     Inicie sua jornada como voluntário e faça parte desta transformação.
                 </p>
             </div>
+        </div>
+    </div>
+</section>
+
+<section class="porque-section" id="por-que">
+    <div class="container">
+        <h2 class="section-title">Por que criamos este sistema</h2>
+        <p class="proposta-intro">
+            O voluntariado é a força que move o Hospital Cajuru: são mais de 400 voluntários
+            ativos. Mas o controle de presença deles era todo manual, e isso atrapalhava a
+            equipe e os próprios voluntários.
+        </p>
+
+        <div class="porque-grid">
+            <div class="porque-card">
+                <i class="fa-solid fa-file-signature" aria-hidden="true"></i>
+                <h3>Listas de papel</h3>
+                <p>Os voluntários assinavam listas e preenchiam planilhas. Era fácil errar, e às vezes a letra não dava para ler.</p>
+            </div>
+            <div class="porque-card">
+                <i class="fa-solid fa-keyboard" aria-hidden="true"></i>
+                <h3>Retrabalho para a equipe</h3>
+                <p>Tudo precisava ser digitado de novo no computador, o que atrasava os dados e sobrecarregava a coordenação.</p>
+            </div>
+            <div class="porque-card">
+                <i class="fa-solid fa-id-badge" aria-hidden="true"></i>
+                <h3>Crachá sem uso no ponto</h3>
+                <p>Os voluntários já tinham crachá, mas ele não registrava a presença sozinho.</p>
+            </div>
+            <div class="porque-card">
+                <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+                <h3>Sem controle na hora</h3>
+                <p>Sem informação em tempo real, ficava difícil acompanhar a frequência e as horas de cada voluntário.</p>
+            </div>
+        </div>
+
+        <p class="porque-objetivo">
+            <strong>Nosso objetivo:</strong> trocar esse ciclo manual por um registro digital e
+            automático de entrada, saída e tempo de permanência, com dados confiáveis e
+            relatórios fáceis para a coordenação.
+        </p>
+    </div>
+</section>
+
+<section class="proposta-section" id="sobre-o-sistema">
+    <div class="container">
+        <h2 class="section-title">Feito para quem não é da tecnologia</h2>
+        <p class="proposta-intro">
+            Grande parte dos voluntários do Hospital Cajuru não trabalha com tecnologia:
+            são pessoas de várias idades e, em grande parte, leigas no assunto. Por isso, a proposta deste
+            sistema sempre foi ser <strong>intuitivo, bonito e fácil de entender</strong>,
+            sem excesso de opções e sem cara de sistema técnico.
+        </p>
+        <p class="proposta-intro">
+            As escolhas de design foram discutidas em reuniões com os stakeholders do
+            programa de voluntariado, para que a ferramenta se adaptasse às pessoas,
+            e não o contrário.
+        </p>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-hand-pointer" aria-hidden="true"></i></div>
+                <h3 class="feature-title">Pouca coisa por tela</h3>
+                <p class="feature-description">
+                    Cada página mostra só o necessário, com textos curtos e botões claros.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i></div>
+                <h3 class="feature-title">Ponto com o celular</h3>
+                <p class="feature-description">
+                    Para registrar a entrada e a saída, basta apontar a câmera do celular
+                    para o QR Code. Não é preciso digitar nada.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-headset" aria-hidden="true"></i></div>
+                <h3 class="feature-title">Ajuda na hora</h3>
+                <p class="feature-description">
+                    Se o QR Code não funcionar, um botão chama o suporte, e a equipe
+                    registra o ponto pelo voluntário.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="como-funciona-section" id="como-funciona">
+    <div class="container">
+        <h2 class="section-title">Como funciona o registro de ponto</h2>
+        <p class="proposta-intro">
+            O sistema junta um aparelho de leitura, um servidor e este site para registrar
+            a entrada e a saída automaticamente.
+        </p>
+
+        <ol class="fluxo">
+            <li class="fluxo-etapa">
+                <div class="feature-icon"><i class="fa-solid fa-id-card" aria-hidden="true"></i></div>
+                <h3 class="feature-title">Aproxima o crachá</h3>
+                <p class="feature-description">
+                    O voluntário encosta o crachá no leitor RFID, ligado a uma placa ESP32.
+                </p>
+            </li>
+            <li class="fluxo-etapa">
+                <div class="feature-icon"><i class="fa-solid fa-tower-broadcast" aria-hidden="true"></i></div>
+                <h3 class="feature-title">A placa avisa o servidor</h3>
+                <p class="feature-description">
+                    Pelo Wi-Fi, a ESP32 envia o número do crachá na hora, usando o protocolo MQTT.
+                </p>
+            </li>
+            <li class="fluxo-etapa">
+                <div class="feature-icon"><i class="fa-solid fa-database" aria-hidden="true"></i></div>
+                <h3 class="feature-title">O servidor registra</h3>
+                <p class="feature-description">
+                    O servidor em Flask descobre de quem é o crachá no banco MySQL e grava a entrada ou a saída.
+                </p>
+            </li>
+            <li class="fluxo-etapa">
+                <div class="feature-icon"><i class="fa-solid fa-chart-column" aria-hidden="true"></i></div>
+                <h3 class="feature-title">Aparece no site</h3>
+                <p class="feature-description">
+                    O voluntário vê o próprio histórico, e a coordenação acompanha todos pelo painel.
+                </p>
+            </li>
+        </ol>
+
+        <div class="fluxo-alternativa">
+            <i class="fa-solid fa-qrcode" aria-hidden="true"></i>
+            <p>
+                <strong>Se o crachá ou o leitor falhar:</strong> o voluntário lê o QR Code com o
+                celular. E se o QR Code também não funcionar, um botão chama o suporte, que
+                registra o ponto por ele. O leitor RFID depende do aparelho físico; aqui no
+                site, o registro é feito pelo QR Code.
+            </p>
         </div>
     </div>
 </section>

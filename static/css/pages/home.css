@@ -101,6 +101,140 @@
     opacity: 0.9;
 }
 
+.porque-section {
+    background-color: var(--cor-bege-claro);
+    padding: 80px 0;
+}
+
+.porque-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: var(--espacamento-grande);
+    margin-top: var(--espacamento-grande);
+}
+
+.porque-card {
+    padding: var(--espacamento-grande) var(--espacamento-medio);
+    background-color: var(--cor-branco);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    border-radius: var(--border-radius);
+    border-top: 4px solid var(--cor-verde-t-clara);
+}
+
+.porque-card i {
+    font-size: 1.6rem;
+    color: var(--cor-verde-tenista);
+    margin-bottom: var(--espacamento-medio);
+}
+
+.porque-card h3 {
+    font-size: 1.2rem;
+    color: var(--cor-cinza-texto);
+    margin-bottom: var(--espacamento-pequeno);
+}
+
+.porque-card p {
+    color: var(--cor-cinza-texto);
+    line-height: 1.6;
+}
+
+.porque-objetivo {
+    max-width: 760px;
+    margin: var(--espacamento-grande) auto 0;
+    text-align: center;
+    font-size: 1.1rem;
+    color: var(--cor-cinza-texto);
+    line-height: 1.7;
+}
+
+.proposta-section {
+    background-color: #f1f8f3;   /* verde bem claro: separa da seção bege logo abaixo */
+    padding: 80px 0;
+}
+
+.proposta-intro {
+    max-width: 720px;
+    margin: 0 auto var(--espacamento-medio);
+    text-align: center;
+    font-size: 1.15rem;
+    color: var(--cor-cinza-texto);
+    line-height: 1.7;
+}
+
+.proposta-section .feature-card {
+    background-color: var(--cor-branco);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.como-funciona-section {
+    background-color: var(--cor-branco);
+    padding: 80px 0;
+}
+
+/* Quatro etapas lado a lado, com seta entre elas */
+.fluxo {
+    list-style: none;
+    margin: var(--espacamento-grande) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--espacamento-grande);
+    counter-reset: etapa;
+}
+
+.fluxo-etapa {
+    position: relative;
+    text-align: center;
+    padding: var(--espacamento-grande) var(--espacamento-medio);
+    background-color: var(--cor-bege-claro);
+    border-radius: var(--border-radius);
+    counter-increment: etapa;
+}
+
+/* Número da etapa no canto */
+.fluxo-etapa::before {
+    content: counter(etapa);
+    position: absolute;
+    top: 12px;
+    left: 14px;
+    font-weight: 700;
+    color: var(--cor-verde-tenista);
+}
+
+/* Seta para a próxima etapa (só quando estão na mesma linha) */
+@media (min-width: 1000px) {
+    .fluxo-etapa:not(:last-child)::after {
+        content: "\f054";
+        font-family: "Font Awesome 6 Free";
+        font-weight: 900;
+        position: absolute;
+        right: calc(-1 * var(--espacamento-grande) / 2 - 5px);
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--cor-verde-t-clara);
+        font-size: 0.9rem;
+    }
+}
+
+.fluxo-alternativa {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--espacamento-medio);
+    max-width: 820px;
+    margin: var(--espacamento-grande) auto 0;
+    padding: var(--espacamento-medio) var(--espacamento-grande);
+    border: 1px solid var(--cor-verde-admin-clara);
+    border-radius: var(--border-radius);
+    color: var(--cor-cinza-texto);
+    line-height: 1.6;
+}
+
+.fluxo-alternativa i {
+    font-size: 1.6rem;
+    color: var(--cor-verde-tenista);
+    margin-top: 4px;
+}
+
 .cta-section {
     background-color: var(--cor-bege-claro);
     padding: 80px 0;

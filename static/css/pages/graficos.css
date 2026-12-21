@@ -1,0 +1,260 @@
+/* ===== Portal da Transparência ===== */
+
+.transparencia-topo {
+    text-align: center;
+    padding: 60px 0;
+    background-color: var(--cor-bege-claro);
+    margin: -32px calc(-1 * var(--espacamento-medio)) 32px;
+    border-radius: var(--border-radius);
+}
+
+/* Abaixo de 768px a borda lateral do site é menor (8px) */
+@media (max-width: 768px) {
+    .transparencia-topo {
+        margin-left: calc(-1 * var(--espacamento-pequeno));
+        margin-right: calc(-1 * var(--espacamento-pequeno));
+    }
+}
+
+/* ----- Gráficos ----- */
+
+.graficos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+    gap: var(--espacamento-grande);
+    margin-top: var(--espacamento-grande);
+}
+
+.grafico {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacamento-pequeno);
+}
+
+.grafico-titulo {
+    color: var(--cor-verde-tenista);
+}
+
+.grafico-subtitulo {
+    color: #6b7280;
+    font-size: 0.9rem;
+    margin-bottom: var(--espacamento-medio);
+}
+
+/* Dica ao passar o mouse (ou focar com o teclado) */
+.coluna,
+.barra {
+    position: relative;
+    outline: none;
+}
+
+.coluna::after,
+.barra::after {
+    content: attr(data-dica);
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 6px);
+    transform: translateX(-50%);
+    padding: 4px 10px;
+    border-radius: 6px;
+    background-color: var(--cor-cinza-texto);
+    color: var(--cor-branco);
+    font-size: 0.8rem;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s;
+    z-index: 5;
+}
+
+/* Nas pontas do gráfico a dica encosta na borda, para não sair do cartão */
+.coluna:nth-of-type(-n+2)::after {
+    left: 0;
+    transform: none;
+}
+
+.coluna:nth-last-of-type(-n+2)::after {
+    left: auto;
+    right: 0;
+    transform: none;
+}
+
+.coluna:hover::after,
+.coluna:focus-visible::after,
+.barra:hover::after,
+.barra:focus-visible::after {
+    opacity: 1;
+}
+
+/* ----- Colunas: horas por mês ----- */
+
+.colunas {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--espacamento-pequeno);
+    height: 220px;
+    padding-top: 20px;            /* espaço para o rótulo do último valor */
+}
+
+.colunas-eixo {
+    position: relative;
+    width: 40px;
+    margin-bottom: 24px;          /* alinha com a base das colunas */
+}
+
+.colunas-eixo span {
+    position: absolute;
+    right: 0;
+    transform: translateY(50%);
+    font-size: 0.75rem;
+    color: #6b7280;
+}
+
+.colunas-plot {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 4px;
+    border-bottom: 1px solid #d1d5db;   /* linha de base */
+    margin-bottom: 24px;
+}
+
+.colunas-plot .grade {
+    position: absolute;
+    left: 0;
+    right: 0;
+    border-top: 1px solid #eef0f2;
+    pointer-events: none;
+}
+
+.coluna {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    cursor: default;
+}
+
+.coluna-barra {
+    position: relative;
+    width: 100%;
+    max-width: 24px;
+    background-color: var(--cor-verde-tenista);
+    border-radius: 4px 4px 0 0;
+    transition: background-color 0.15s;
+}
+
+.coluna:hover .coluna-barra,
+.coluna:focus-visible .coluna-barra {
+    background-color: #3f7d55;
+}
+
+.coluna-valor {
+    position: absolute;
+    bottom: calc(100% + 2px);
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--cor-cinza-texto);
+    white-space: nowrap;
+}
+
+.coluna-rotulo {
+    position: absolute;
+    top: calc(100% + 4px);
+    font-size: 0.75rem;
+    color: #6b7280;
+}
+
+/* ----- Barras horizontais: voluntários por área ----- */
+
+.barras {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.barra {
+    display: grid;
+    grid-template-columns: minmax(140px, 40%) 1fr;
+    align-items: center;
+    gap: var(--espacamento-medio);
+    cursor: default;
+}
+
+.barra-nome {
+    font-size: 0.9rem;
+    color: var(--cor-cinza-texto);
+    line-height: 1.3;
+}
+
+.barra-trilho {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.barra-fill {
+    display: block;
+    height: 16px;
+    max-width: calc(100% - 40px);   /* sobra espaço para o número na ponta */
+    background-color: var(--cor-verde-tenista);
+    border-radius: 0 4px 4px 0;
+    transition: background-color 0.15s;
+}
+
+.barra:hover .barra-fill,
+.barra:focus-visible .barra-fill {
+    background-color: #3f7d55;
+}
+
+.barra-valor {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--cor-cinza-texto);
+}
+
+.barra::after {
+    left: auto;
+    right: 0;
+    transform: none;
+}
+
+/* ----- Tabela com os mesmos dados (acessibilidade) ----- */
+
+.grafico-tabela {
+    margin-top: var(--espacamento-medio);
+    font-size: 0.9rem;
+}
+
+.grafico-tabela summary {
+    cursor: pointer;
+    color: var(--cor-verde-tenista);
+    font-weight: 600;
+}
+
+.grafico-tabela table {
+    width: 100%;
+    margin-top: var(--espacamento-pequeno);
+    border-collapse: collapse;
+}
+
+.grafico-tabela th,
+.grafico-tabela td {
+    padding: 4px 8px;
+    text-align: left;
+    border-bottom: 1px solid #eef0f2;
+}
+
+.grafico-tabela td:not(:first-child),
+.grafico-tabela th:not(:first-child) {
+    text-align: right;
+}

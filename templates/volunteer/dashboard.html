@@ -9,7 +9,7 @@
 {% block content %}
 <div class="dashboard-header">
     <div class="container">
-        <h1 class="dashboard-title">Olá, {{ dados.nome }}! 👋</h1>
+        <h1 class="dashboard-title">Olá, {{ dados.nome }}!</h1>
         <p class="dashboard-subtitle">
             Obrigado por fazer a diferença na vida de tantas pessoas. Vamos conferir suas atividades?
         </p>
@@ -19,25 +19,25 @@
 <div class="container">
     <div class="stats-cards">
         <div class="stat-card">
-            <div class="stat-card-icon green">⏰</div>
+            <div class="stat-card-icon green"><i class="fa-regular fa-clock" aria-hidden="true"></i></div>
             <div class="stat-card-number">{{ dados.horas_mes }}h</div>
             <div class="stat-card-label">Horas este mês</div>
         </div>
         
         <div class="stat-card">
-            <div class="stat-card-icon blue">📅</div>
+            <div class="stat-card-icon blue"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></div>
             <div class="stat-card-number">{{ dados.atividades_mes }}</div>
             <div class="stat-card-label">Atividades realizadas</div>
         </div>
         
         <div class="stat-card">
-            <div class="stat-card-icon purple">⭐</div>
-            <div class="stat-card-number">4.9</div>
+            <div class="stat-card-icon purple"><i class="fa-solid fa-star" aria-hidden="true"></i></div>
+            <div class="stat-card-number">4,9</div>
             <div class="stat-card-label">Avaliação média</div>
         </div>
         
         <div class="stat-card">
-            <div class="stat-card-icon orange">🏆</div>
+            <div class="stat-card-icon orange"><i class="fa-solid fa-trophy" aria-hidden="true"></i></div>
             <div class="stat-card-number">{{ dados.horas_total }}h</div>
             <div class="stat-card-label">Total de horas</div>
         </div>
@@ -51,13 +51,13 @@
                 <div class="activity-item">
                     <div class="activity-title">{{ atividade.titulo }}</div>
                     <div class="activity-details">
-                        📅 {{ atividade.data }} | ⏰ {{ atividade.horario }} | 📍 {{ atividade.local }}
+                        <i class="fa-regular fa-calendar" aria-hidden="true"></i> {{ atividade.data }} | <i class="fa-regular fa-clock" aria-hidden="true"></i> {{ atividade.horario }} | <i class="fa-solid fa-location-dot" aria-hidden="true"></i> {{ atividade.local }}
                     </div>
                 </div>
                 {% endfor %}
             {% else %}
                 <div style="text-align: center; padding: 40px; color: var(--cor-cinza-texto);">
-                    <div style="font-size: 3rem; margin-bottom: 16px;">📅</div>
+                    <div style="font-size: 3rem; margin-bottom: 16px;"><i class="fa-regular fa-calendar" aria-hidden="true"></i></div>
                     <p>Nenhuma atividade agendada no momento</p>
                 </div>
             {% endif %}
@@ -69,7 +69,7 @@
                 <a href="{{ url_for('volunteer.comunicacao') }}" class="btn btn-secondary">Ver Avisos</a>
             </div>
             <div class="card" style="background-color: var(--cor-verde-claro); border: 1px solid var(--cor-verde-tenista);">
-                <h3 style="color: var(--cor-verde-tenista); margin-bottom: 12px;">💡 Dica do Dia</h3>
+                <h3 style="color: var(--cor-verde-tenista); margin-bottom: 12px;">Dica do Dia</h3>
                 <p style="color: var(--cor-verde-tenista); font-size: 0.9rem;">
                     Lembre-se sempre de usar crachá de identificação durante suas atividades 
                     e manter a confidencialidade das informações dos pacientes.

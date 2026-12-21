@@ -17,7 +17,7 @@
                 Gerencie suas informações pessoais e preferências de voluntariado
             </p>
         </div>
-        <button class="btn btn-primary">✏️ Editar Perfil</button>
+        <button class="btn btn-primary">Editar Perfil</button>
     </div>
 
     <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 32px;">
@@ -59,29 +59,30 @@
             <div class="card">
                 <h3 style="color: var(--cor-verde-tenista); margin-bottom: 16px;">Minhas Estatísticas</h3>
                 
-                <div style="display: flex; flex-direction: column; gap: 16px;">
-                    <div style="text-align: center; padding: 16px; background-color: var(--cor-verde-claro); border-radius: 8px;">
-                        <div style="font-size: 2rem; font-weight: bold; color: var(--cor-verde-tenista);">{{ dados.horas_total }}</div>
-                        <div style="font-size: 0.9rem; color: var(--cor-verde-tenista);">Horas totais</div>
-                    </div>
-                    
-                    <div style="text-align: center; padding: 16px; background-color: #dbeafe; border-radius: 8px;">
-                        <div style="font-size: 2rem; font-weight: bold; color: #3b82f6;">18</div>
-                        <div style="font-size: 0.9rem; color: #3b82f6;">Horas este mês</div>
-                    </div>
-                    
-                    <div style="text-align: center; padding: 16px; background-color: #f3e8ff; border-radius: 8px;">
-                        <div style="font-size: 2rem; font-weight: bold; color: #8b5cf6;">4.9</div>
-                        <div style="font-size: 0.9rem; color: #8b5cf6;">Avaliação média</div>
-                    </div>
-                </div>
+                <ul class="mini-stats">
+                    <li class="mini-stat">
+                        <i class="fa-solid fa-trophy" aria-hidden="true"></i>
+                        <span class="mini-stat-rotulo">Horas totais</span>
+                        <strong class="mini-stat-numero">{{ dados.horas_total }}h</strong>
+                    </li>
+                    <li class="mini-stat">
+                        <i class="fa-regular fa-clock" aria-hidden="true"></i>
+                        <span class="mini-stat-rotulo">Horas este mês</span>
+                        <strong class="mini-stat-numero">18h</strong>
+                    </li>
+                    <li class="mini-stat">
+                        <i class="fa-solid fa-star" aria-hidden="true"></i>
+                        <span class="mini-stat-rotulo">Avaliação média</span>
+                        <strong class="mini-stat-numero">4,9</strong>
+                    </li>
+                </ul>
             </div>
 
             <!-- Data de Ingresso -->
             <div class="card">
                 <h3 style="color: var(--cor-verde-tenista); margin-bottom: 16px;">Voluntário desde</h3>
                 <div style="display: flex; align-items: center;">
-                    <span style="font-size: 1.2rem; margin-right: 8px;">📅</span>
+                    <span style="font-size: 1.2rem; margin-right: 8px;"><i class="fa-regular fa-calendar" style="color: var(--cor-verde-tenista);" aria-hidden="true"></i></span>
                     <span style="color: var(--cor-cinza-texto);">{{ dados.data_ingresso }}</span>
                 </div>
             </div>
@@ -89,7 +90,7 @@
             <!-- Badge -->
             <div style="background: linear-gradient(135deg, var(--cor-verde-claro) 0%, #dcfce7 100%); padding: 24px; border-radius: 12px; text-align: center; border: 1px solid var(--cor-verde-tenista);">
                 <div style="background-color: var(--cor-verde-claro); width: 50px; height: 50px; border-radius: 50%; margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
-                    👤
+                    <i class="fa-solid fa-user" style="color: var(--cor-verde-tenista);" aria-hidden="true"></i>
                 </div>
                 <h3 style="color: var(--cor-verde-tenista); margin-bottom: 8px;">Voluntário Ativo</h3>
                 <p style="color: var(--cor-verde-tenista); font-size: 0.9rem;">

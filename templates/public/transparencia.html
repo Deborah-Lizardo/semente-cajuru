@@ -4,7 +4,7 @@
 
 {% block content %}
 <div class="container">
-    <div style="text-align: center; padding: 60px 0; background-color: var(--cor-bege-claro); margin: -32px -16px 32px; border-radius: var(--border-radius);">
+    <div class="transparencia-topo">
         <h1 style="font-size: 2.5rem; color: var(--cor-cinza-texto); margin-bottom: 16px;">
             Portal da Transparência
         </h1>
@@ -14,25 +14,25 @@
     </div>
     <div class="stats-cards">
         <div class="stat-card">
-            <div class="stat-card-icon green">👥</div>
+            <div class="stat-card-icon green"><i class="fa-solid fa-users" aria-hidden="true"></i></div>
             <div class="stat-card-number">{{ dados.total_voluntarios }}</div>
             <div class="stat-card-label">Voluntários Ativos</div>
         </div>
         
         <div class="stat-card">
-            <div class="stat-card-icon blue">⏰</div>
+            <div class="stat-card-icon blue"><i class="fa-regular fa-clock" aria-hidden="true"></i></div>
             <div class="stat-card-number">{{ "{:,}".format(dados.total_horas) }}</div>
             <div class="stat-card-label">Horas Doadas</div>
         </div>
         
         <div class="stat-card">
-            <div class="stat-card-icon green">💰</div>
+            <div class="stat-card-icon green"><i class="fa-solid fa-hand-holding-dollar" aria-hidden="true"></i></div>
             <div class="stat-card-number">R$ {{ "%.1f"|format(dados.economia_gerada / 1000000) }}M</div>
             <div class="stat-card-label">Economia Gerada</div>
         </div>
         
         <div class="stat-card">
-            <div class="stat-card-icon purple">⭐</div>
+            <div class="stat-card-icon purple"><i class="fa-solid fa-star" aria-hidden="true"></i></div>
             <div class="stat-card-number">{{ dados.satisfacao }}%</div>
             <div class="stat-card-label">Taxa de Satisfação</div>
         </div>
@@ -45,7 +45,7 @@
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 32px; text-align: center;">
             <div>
                 <div style="background-color: var(--cor-verde-claro); width: 60px; height: 60px; border-radius: 50%; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
-                    🏥
+                    <i class="fa-solid fa-hospital" style="color: var(--cor-verde-tenista);" aria-hidden="true"></i>
                 </div>
                 <h3 style="color: var(--cor-cinza-texto); margin-bottom: 8px;">Pacientes Atendidos</h3>
                 <p style="font-size: 2rem; font-weight: bold; color: var(--cor-verde-tenista); margin-bottom: 8px;">8.420</p>
@@ -53,38 +53,95 @@
             </div>
             
             <div>
-                <div style="background-color: #dbeafe; width: 60px; height: 60px; border-radius: 50%; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
-                    📊
+                <div style="background-color: var(--cor-verde-claro); width: 60px; height: 60px; border-radius: 50%; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
+                    <i class="fa-solid fa-chart-line" style="color: var(--cor-verde-tenista);" aria-hidden="true"></i>
                 </div>
                 <h3 style="color: var(--cor-cinza-texto); margin-bottom: 8px;">Tempo de Permanência</h3>
-                <p style="font-size: 2rem; font-weight: bold; color: #3b82f6; margin-bottom: 8px;">-18%</p>
+                <p style="font-size: 2rem; font-weight: bold; color: var(--cor-verde-tenista); margin-bottom: 8px;">-18%</p>
                 <p style="color: var(--cor-cinza-texto); font-size: 0.9rem;">Redução no tempo médio de internação com apoio dos voluntários</p>
             </div>
             
             <div>
-                <div style="background-color: #f3e8ff; width: 60px; height: 60px; border-radius: 50%; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
-                    🏆
+                <div style="background-color: var(--cor-verde-claro); width: 60px; height: 60px; border-radius: 50%; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
+                    <i class="fa-solid fa-award" style="color: var(--cor-verde-tenista);" aria-hidden="true"></i>
                 </div>
                 <h3 style="color: var(--cor-cinza-texto); margin-bottom: 8px;">Qualidade do Atendimento</h3>
-                <p style="font-size: 2rem; font-weight: bold; color: #8b5cf6; margin-bottom: 8px;">4.9/5</p>
+                <p style="font-size: 2rem; font-weight: bold; color: var(--cor-verde-tenista); margin-bottom: 8px;">4,9/5</p>
                 <p style="color: var(--cor-cinza-texto); font-size: 0.9rem;">Avaliação média dos pacientes sobre o atendimento humanizado</p>
             </div>
         </div>
     </div>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 32px; margin-top: 32px;">
-        <div class="card">
-            <h3 style="color: var(--cor-verde-tenista); margin-bottom: 16px;">📈 Evolução Mensal de Horas</h3>
-            <div style="height: 200px; background-color: var(--cor-bege-claro); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--cor-cinza-texto);">
-                [Gráfico de barras mostrando horas por mês]
+    {% macro num(n) %}{{ '{:,}'.format(n).replace(',', '.') }}{% endmacro %}
+    {% set escala = 1500 %}
+    <div class="graficos-grid">
+        <figure class="card grafico">
+            <h3 class="grafico-titulo">Evolução Mensal de Horas</h3>
+            <figcaption class="grafico-subtitulo">Horas de voluntariado por mês em 2025</figcaption>
+
+            <div class="colunas" role="img"
+                 aria-label="Gráfico de colunas: horas por mês em 2025, de {{ num(horas_por_mes[0].horas) }} em janeiro a {{ num(horas_por_mes[-1].horas) }} em dezembro">
+                <div class="colunas-eixo" aria-hidden="true">
+                    {% for t in [1500, 1000, 500, 0] %}
+                        <span style="bottom: {{ t / escala * 100 }}%">{{ num(t) }}</span>
+                    {% endfor %}
+                </div>
+                <div class="colunas-plot">
+                    {% for t in [1500, 1000, 500] %}
+                        <span class="grade" style="bottom: {{ t / escala * 100 }}%" aria-hidden="true"></span>
+                    {% endfor %}
+                    {% for m in horas_por_mes %}
+                        <div class="coluna" tabindex="0" data-dica="{{ m.mes }}: {{ num(m.horas) }} horas">
+                            <span class="coluna-barra" style="height: {{ m.horas / escala * 100 }}%">
+                                {% if loop.last %}<span class="coluna-valor">{{ num(m.horas) }}</span>{% endif %}
+                            </span>
+                            <span class="coluna-rotulo">{{ m.abrev }}</span>
+                        </div>
+                    {% endfor %}
+                </div>
             </div>
-        </div>
-        
-        <div class="card">
-            <h3 style="color: var(--cor-verde-tenista); margin-bottom: 16px;">🥧 Voluntários por Área</h3>
-            <div style="height: 200px; background-color: var(--cor-bege-claro); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--cor-cinza-texto);">
-                [Gráfico de pizza mostrando distribuição por área]
-            </div>
-        </div>
+
+            <details class="grafico-tabela">
+                <summary>Ver dados em tabela</summary>
+                <table>
+                    <thead><tr><th>Mês</th><th>Horas</th></tr></thead>
+                    <tbody>
+                        {% for m in horas_por_mes %}
+                            <tr><td>{{ m.mes }}</td><td>{{ num(m.horas) }}</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </details>
+        </figure>
+
+        <figure class="card grafico">
+            <h3 class="grafico-titulo">Voluntários por Área</h3>
+            <figcaption class="grafico-subtitulo">Quantos dos {{ num(dados.total_voluntarios) }} voluntários atuam em cada área</figcaption>
+
+            {% set maior = voluntarios_por_area[0].total %}
+            <ul class="barras" aria-label="Gráfico de barras: voluntários por área">
+                {% for a in voluntarios_por_area %}
+                    <li class="barra" tabindex="0" data-dica="{{ a.area }}: {{ a.total }} voluntários ({{ a.percentual }}%)">
+                        <span class="barra-nome">{{ a.area }}</span>
+                        <span class="barra-trilho">
+                            <span class="barra-fill" style="width: {{ a.total / maior * 100 }}%"></span>
+                            <span class="barra-valor">{{ a.total }}</span>
+                        </span>
+                    </li>
+                {% endfor %}
+            </ul>
+
+            <details class="grafico-tabela">
+                <summary>Ver dados em tabela</summary>
+                <table>
+                    <thead><tr><th>Área</th><th>Voluntários</th><th>%</th></tr></thead>
+                    <tbody>
+                        {% for a in voluntarios_por_area %}
+                            <tr><td>{{ a.area }}</td><td>{{ a.total }}</td><td>{{ a.percentual }}%</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </details>
+        </figure>
     </div>
     <div class="card" style="margin-top: 32px;">
         <h2 style="color: var(--cor-verde-tenista); margin-bottom: 24px;">Metodologia e Transparência</h2>
@@ -127,4 +184,5 @@
 
 {% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/pages/dashboard.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/graficos.css') }}">
 {% endblock %}
