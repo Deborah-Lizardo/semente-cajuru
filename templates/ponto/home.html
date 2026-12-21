@@ -1,107 +1,225 @@
 {% extends "base.html" %}
 
-{% block title %}Validar Presença{% endblock %}
+{% block title %}Bater Ponto - Controle de Ponto{% endblock %}
 
-{% block head %}
+{% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/pages/attendance.css') }}">
 {% endblock %}
 
 {% block content %}
 <div class="container">
     <div class="card card-ponto">
-        <h1>Bater Ponto</h1>
-        <p>Olá, <strong>{{ session['nome'] }}</strong>!</p>
 
-        <div class="ponto-hora">🕒 Agora: <span id="relogio"></span></div>
+        <div class="card-header">
+            <h1>Bater Ponto</h1>
+            <p>Registre sua entrada ou saída lendo o QR Code abaixo com o celular.</p>
+        </div>
 
-        <img src="{{ url_for('attendance.qr_code') }}" alt="QR Code">
+        <div class="ponto-hora">
+            <i class="fa-regular fa-clock" aria-hidden="true"></i> Agora: <span id="relogio"></span>
+        </div>
 
-        <button onclick="registrarPonto('entrada')">Registrar Entrada</button>
-        <button onclick="registrarPonto('saida')">Registrar Saída</button>
+        <div class="ponto-info">
+            <p>Olá, <strong>{{ session['nome'] }}</strong>!</p>
+        </div>
 
-        <h3>Histórico:</h3>
-        <ul id="listaHistorico"></ul>
+        <div class="ponto-qr">
+            <h3>Escaneie para registrar seu ponto:</h3>
+            <div class="qr-code-box">
+                <img src="{{ url_for('attendance.qr_code') }}" alt="QR Code de Ponto">
+            </div>
+            <small>O QR Code vale por 5 minutos.</small>
+        </div>
+
+        <div class="ponto-status" id="ponto-status"></div>
+
+        {% if session.get('tipo') != 'admin' %}
+        <div class="suporte-box">
+            <h3><i class="fa-solid fa-headset" aria-hidden="true"></i> Problemas para registrar o ponto?</h3>
+            <p>Se o QR Code não funcionar, chame o suporte. Um administrador recebe o chamado na hora e registra sua entrada ou saída.</p>
+
+            <form id="form-chamado" class="suporte-form">
+                <label for="motivo-chamado">O que aconteceu?</label>
+                <select id="motivo-chamado" name="motivo" required>
+                    <option value="">Escolha o motivo</option>
+                    {% for motivo in motivos_chamado %}
+                        <option value="{{ motivo }}">{{ motivo }}</option>
+                    {% endfor %}
+                </select>
+                <button type="submit" class="btn btn-secondary">Chamar suporte</button>
+            </form>
+
+            <div class="chamado-andamento" id="chamado-andamento" hidden></div>
+        </div>
+        {% else %}
+        <div class="suporte-box">
+            <h3><i class="fa-solid fa-headset" aria-hidden="true"></i> Chamados de suporte</h3>
+            <p>Quando o QR Code falha, os voluntários abrem chamados e você registra o ponto por eles.</p>
+            <a href="{{ url_for('suporte.chamados') }}" class="ponto-link">Ver chamados</a>
+        </div>
+        {% endif %}
+
+        <div>
+            <h3>Últimos registros</h3>
+            <div class="table-container">
+                <table class="tabela-ponto">
+                    <thead>
+                        <tr>
+                            {% if session.get('tipo') == 'admin' %}<th>Voluntário</th>{% endif %}
+                            <th>Tipo</th>
+                            <th>Data e Hora</th>
+                        </tr>
+                    </thead>
+                    <tbody id="registros-tbody"></tbody>
+                </table>
+            </div>
+            <p class="sem-registros" id="sem-registros" style="display:none;">Nenhum registro de ponto encontrado.</p>
+        </div>
+
+        <div class="ponto-links">
+            <a href="{{ url_for('attendance.historico') }}" class="ponto-link"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> Ver histórico completo</a>
+        </div>
+
     </div>
 </div>
 
 <script>
+const URL_HISTORICO = '{{ url_for("attendance.historico_json") }}';
+const URL_ABRIR_CHAMADO = '{{ url_for("suporte.abrir_chamado") }}';
+const URL_MEU_CHAMADO = '{{ url_for("suporte.meu_chamado") }}';
+const ehAdmin = {{ 'true' if session.get('tipo') == 'admin' else 'false' }};
+
 function atualizarRelogio() {
-    const now = new Date();
-    document.getElementById('relogio').textContent = now.toLocaleString('pt-BR', {
-        day: '2-digit',
-        month: '2-digit',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit'
-    });
+    const agora = new Date();
+    const data = agora.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
+    const hora = agora.toLocaleTimeString('pt-BR');
+    document.getElementById('relogio').textContent = `${data} — ${hora}`;
 }
 
-setInterval(atualizarRelogio, 1000);
-window.onload = () => {
-    atualizarRelogio();
-    carregarHistorico();
-};
+function mostrarStatus(mensagem, sucesso) {
+    const status = document.getElementById('ponto-status');
+    status.innerHTML = '';
+    const div = document.createElement('div');
+    div.className = 'alert ' + (sucesso ? 'alert-success' : 'alert-error');
+    div.textContent = mensagem;
+    status.appendChild(div);
+}
 
-async function registrarPonto(tipo) {
-    try {
-        const res = await fetch('/registrar_ponto/auto_qr', {
-            method: 'POST',
-            headers: {'Content-Type': 'application/json'},
-            body: JSON.stringify({ tipo_ponto: tipo })
-        });
-
-        if (!res.ok) throw new Error('Erro na requisição');
-
-        const data = await res.json();
-        alert(data.message);
-        carregarHistorico();
-    } catch(err) {
-        alert('Erro ao registrar ponto: ' + err.message);
-    }
+function tagTipo(r) {
+    let html = r.tipo === 'entrada'
+        ? '<span class="tag tag-entrada">Entrada</span>'
+        : '<span class="tag tag-saida">Saída</span>';
+    if (r.origem === 'manual') html += ' <span class="tag tag-manual" title="Registrado pelo suporte">Manual</span>';
+    if (r.origem === 'rfid') html += ' <span class="tag tag-manual" title="Registrado pelo leitor de crachá">Crachá</span>';
+    return html;
 }
 
 async function carregarHistorico() {
-    const ul = document.getElementById('listaHistorico');
-    ul.innerHTML = '';
+    const tbody = document.getElementById('registros-tbody');
+    const semRegistros = document.getElementById('sem-registros');
+    tbody.innerHTML = '';
 
     try {
-        const res = await fetch('{{ url_for("attendance.historico_json") }}');
+        const res = await fetch(URL_HISTORICO);
+        if (!res.ok) throw new Error('status ' + res.status);
+        const registros = (await res.json()).slice(0, 5);
 
-        if (!res.ok) {
-            console.error('Erro na requisição:', res.status);
-            return;
-        }
-
-        const registros = await res.json();
-
-        if (!Array.isArray(registros) || registros.length === 0) {
-            const li = document.createElement('li');
-            li.textContent = 'Nenhum registro de ponto encontrado.';
-            ul.appendChild(li);
-            return;
-        }
+        semRegistros.style.display = registros.length ? 'none' : 'block';
 
         registros.forEach(r => {
-            const li = document.createElement('li');
-            const dataObj = new Date(r.data_hora);
-                li.textContent = `${r.tipo} - ${dataObj.toLocaleString('pt-BR', {
-                    day: '2-digit',
-                    month: '2-digit',
-                    year: 'numeric',
-                    hour: '2-digit',
-                    minute: '2-digit'
-                })}`;
-
-            ul.appendChild(li);
+            const tr = document.createElement('tr');
+            if (ehAdmin) {
+                const tdNome = document.createElement('td');
+                tdNome.textContent = r.nome || '-';
+                tr.appendChild(tdNome);
+            }
+            const tdTipo = document.createElement('td');
+            tdTipo.innerHTML = tagTipo(r);
+            const tdData = document.createElement('td');
+            tdData.textContent = new Date(r.data_hora).toLocaleString('pt-BR');
+            tr.append(tdTipo, tdData);
+            tbody.appendChild(tr);
         });
-    } catch(err) {
+    } catch (err) {
         console.error('Erro ao carregar histórico:', err);
-        const li = document.createElement('li');
-        li.textContent = 'Erro ao carregar histórico.';
-        ul.appendChild(li);
+        semRegistros.textContent = 'Erro ao carregar histórico.';
+        semRegistros.style.display = 'block';
     }
 }
+
+// ---------- Chamado de suporte ----------
+let consultaChamado = null;
+
+function mostrarChamado(chamado) {
+    const form = document.getElementById('form-chamado');
+    const andamento = document.getElementById('chamado-andamento');
+    if (!form) return;
+
+    const resolvidoHaPouco = chamado && chamado.status === 'resolvido'
+        && (Date.now() - new Date(chamado.resolvido_em).getTime()) < 3 * 60 * 60 * 1000;
+
+    if (chamado && chamado.status === 'aberto') {
+        const hora = new Date(chamado.criado_em).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+        andamento.className = 'chamado-andamento aberto';
+        andamento.textContent = `Chamado aberto às ${hora} (${chamado.motivo}). O suporte já foi avisado: aguarde, esta tela se atualiza sozinha.`;
+        andamento.hidden = false;
+        form.hidden = true;
+        if (!consultaChamado) consultaChamado = setInterval(carregarChamado, 10000);
+        return;
+    }
+
+    if (consultaChamado) {
+        // O chamado acabou de ser resolvido: tira o aviso antigo e mostra o ponto novo
+        clearInterval(consultaChamado);
+        consultaChamado = null;
+        document.getElementById('ponto-status').innerHTML = '';
+        carregarHistorico();
+    }
+    form.hidden = false;
+    if (resolvidoHaPouco) {
+        andamento.className = 'chamado-andamento resolvido';
+        andamento.textContent = `Seu último chamado foi resolvido: ${chamado.resolucao.toLowerCase()}.`;
+        andamento.hidden = false;
+    } else {
+        andamento.hidden = true;
+    }
+}
+
+async function carregarChamado() {
+    if (!document.getElementById('form-chamado')) return;
+    try {
+        const res = await fetch(URL_MEU_CHAMADO);
+        if (!res.ok) throw new Error('status ' + res.status);
+        mostrarChamado((await res.json()).chamado);
+    } catch (err) {
+        console.error('Erro ao consultar chamado:', err);
+    }
+}
+
+async function abrirChamado(evento) {
+    evento.preventDefault();
+    const motivo = document.getElementById('motivo-chamado').value;
+    try {
+        const res = await fetch(URL_ABRIR_CHAMADO, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ motivo })
+        });
+        const data = await res.json();
+        mostrarStatus(data.message, res.ok);
+        carregarChamado();
+    } catch (err) {
+        mostrarStatus('Não foi possível abrir o chamado: ' + err.message, false);
+    }
+}
+
+setInterval(atualizarRelogio, 1000);
+window.addEventListener('load', () => {
+    atualizarRelogio();
+    carregarHistorico();
+    carregarChamado();
+    const form = document.getElementById('form-chamado');
+    if (form) form.addEventListener('submit', abrirChamado);
+});
 </script>
-
-
 {% endblock %}

@@ -2,77 +2,67 @@
 
 {% block title %}Histórico de Pontos{% endblock %}
 
-{% block head %}
+{% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/pages/attendance.css') }}">
-<style>
-/* Estilos rápidos para tags de entrada/saída */
-.tag {
-    padding: 3px 8px;
-    border-radius: 4px;
-    color: #fff;
-    font-weight: bold;
-    font-size: 0.9rem;
-}
-
-.tag-entrada { background-color: #4caf50; } /* verde */
-.tag-saida { background-color: #f44336; }   /* vermelho */
-</style>
 {% endblock %}
 
 {% block content %}
 <div class="container">
     <div class="card card-historico">
-        <h1>Histórico de Pontos</h1>
-        {% if session.get('tipo') == 'admin' %}
-            <p>Visualize os registros de todos os voluntários.</p>
-        {% else %}
-            <p>Acompanhe seus registros de ponto.</p>
-        {% endif %}
 
-        <table class="tabela-ponto">
-            <thead>
-                <tr>
-                    {% if session.get('tipo') == 'admin' %}
-                        <th>Voluntário</th>
-                    {% endif %}
-                    <th>Tipo</th>
-                    <th>Data e Hora</th>
-                </tr>
-            </thead>
-            <tbody id="registros-tbody"></tbody>
-        </table>
-        <p id="sem-registros" style="display:none;">Nenhum registro encontrado.</p>
+        <div class="card-header">
+            <h1>Histórico de Pontos</h1>
+            {% if session.get('tipo') == 'admin' %}
+                <p>Visualize os registros de todos os voluntários.</p>
+            {% else %}
+                <p>Acompanhe seus registros de ponto.</p>
+            {% endif %}
+        </div>
 
-        <a href="{{ url_for('attendance.home') }}">⬅️ Voltar para Bater Ponto</a>
+        <div class="table-container">
+            <table class="tabela-ponto">
+                <thead>
+                    <tr>
+                        {% if session.get('tipo') == 'admin' %}
+                            <th>Voluntário</th>
+                        {% endif %}
+                        <th>Tipo</th>
+                        <th>Data e Hora</th>
+                    </tr>
+                </thead>
+                <tbody id="registros-tbody"></tbody>
+            </table>
+        </div>
+        <p class="sem-registros" id="sem-registros" style="display:none;">Nenhum registro de ponto encontrado.</p>
+
+        <div class="ponto-links">
+            <a href="{{ url_for('attendance.home') }}" class="ponto-link"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar para Bater Ponto</a>
+        </div>
+
     </div>
 </div>
 
 <script>
-const tipoUsuario = "{{ session.get('tipo', '') }}";
+const ehAdmin = {{ 'true' if session.get('tipo') == 'admin' else 'false' }};
 
 async function carregarHistorico() {
+    const tbody = document.getElementById('registros-tbody');
+    const semRegistros = document.getElementById('sem-registros');
+    tbody.innerHTML = '';
+
     try {
         const res = await fetch('{{ url_for("attendance.historico_json") }}');
+        if (!res.ok) throw new Error('status ' + res.status);
         const registros = await res.json();
 
-        const tbody = document.getElementById('registros-tbody');
-        tbody.innerHTML = '';
-
-        const semRegistros = document.getElementById('sem-registros');
-
-        if (registros.length === 0) {
-            semRegistros.style.display = 'block';
-            return;
-        } else {
-            semRegistros.style.display = 'none';
-        }
+        semRegistros.style.display = registros.length ? 'none' : 'block';
 
         registros.forEach(r => {
             const tr = document.createElement('tr');
 
-            // Mostrar nome só se for admin
-            if (tipoUsuario === 'admin') {
+            if (ehAdmin) {
                 const tdNome = document.createElement('td');
+                tdNome.className = 'tabela-usuario';
                 tdNome.textContent = r.nome || '-';
                 tr.appendChild(tdNome);
             }
@@ -81,24 +71,28 @@ async function carregarHistorico() {
             tdTipo.innerHTML = r.tipo === 'entrada'
                 ? '<span class="tag tag-entrada">Entrada</span>'
                 : '<span class="tag tag-saida">Saída</span>';
+            if (r.origem === 'manual') {
+                tdTipo.innerHTML += ' <span class="tag tag-manual" title="Registrado pelo suporte">Manual</span>';
+            }
+            if (r.origem === 'rfid') {
+                tdTipo.innerHTML += ' <span class="tag tag-manual" title="Registrado pelo leitor de crachá">Crachá</span>';
+            }
             tr.appendChild(tdTipo);
 
             const tdData = document.createElement('td');
-            const dataObj = new Date(r.data_hora);
-            tdData.textContent = dataObj.toLocaleString('pt-BR', {
-                day: '2-digit', month: '2-digit', year: 'numeric',
-                hour: '2-digit', minute: '2-digit', second: '2-digit'
-            });
+            tdData.className = 'tabela-data';
+            tdData.textContent = new Date(r.data_hora).toLocaleString('pt-BR');
             tr.appendChild(tdData);
 
             tbody.appendChild(tr);
         });
     } catch (err) {
-        console.error(err);
-        alert('Erro ao carregar histórico: ' + err.message);
+        console.error('Erro ao carregar histórico:', err);
+        semRegistros.textContent = 'Erro ao carregar histórico.';
+        semRegistros.style.display = 'block';
     }
 }
 
-window.onload = carregarHistorico;
+window.addEventListener('load', carregarHistorico);
 </script>
 {% endblock %}

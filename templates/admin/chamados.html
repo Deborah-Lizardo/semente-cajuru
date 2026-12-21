@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+
+{% block title %}Chamados de Suporte - Admin{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/attendance.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="card card-historico">
+
+        <div class="card-header">
+            <h1>Chamados de Suporte</h1>
+            <p>Voluntários que não conseguiram registrar o ponto pelo QR Code. Confirme com a pessoa e registre a entrada ou a saída por ela.</p>
+        </div>
+
+        <div class="ponto-status" id="ponto-status"></div>
+
+        <h3 class="chamados-secao">Abertos</h3>
+        <div class="table-container">
+            <table class="tabela-ponto">
+                <thead>
+                    <tr>
+                        <th>Voluntário</th>
+                        <th>Motivo</th>
+                        <th>Aberto em</th>
+                        <th>Registrar ponto</th>
+                    </tr>
+                </thead>
+                <tbody id="abertos-tbody"></tbody>
+            </table>
+        </div>
+        <p class="sem-registros" id="sem-abertos" style="display:none;">Nenhum chamado aberto.</p>
+
+        <h3 class="chamados-secao">Resolvidos recentemente</h3>
+        <div class="table-container">
+            <table class="tabela-ponto">
+                <thead>
+                    <tr>
+                        <th>Voluntário</th>
+                        <th>Motivo</th>
+                        <th>Resolução</th>
+                        <th>Resolvido em</th>
+                    </tr>
+                </thead>
+                <tbody id="resolvidos-tbody"></tbody>
+            </table>
+        </div>
+        <p class="sem-registros" id="sem-resolvidos" style="display:none;">Nenhum chamado resolvido ainda.</p>
+
+        <div class="ponto-links">
+            <a href="{{ url_for('attendance.historico') }}" class="ponto-link"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> Ver histórico de pontos</a>
+        </div>
+
+    </div>
+</div>
+
+<script>
+const URL_CHAMADOS_DADOS = '{{ url_for("suporte.chamados_dados") }}';
+const URL_RESOLVER_MODELO = '{{ url_for("suporte.resolver_chamado", chamado_id=0) }}';
+
+function urlResolver(id) {
+    return URL_RESOLVER_MODELO.replace('/0/', `/${id}/`);
+}
+
+function mostrarStatus(mensagem, sucesso) {
+    const status = document.getElementById('ponto-status');
+    status.innerHTML = '';
+    const div = document.createElement('div');
+    div.className = 'alert ' + (sucesso ? 'alert-success' : 'alert-error');
+    div.textContent = mensagem;
+    status.appendChild(div);
+}
+
+function celula(texto, classe) {
+    const td = document.createElement('td');
+    if (classe) td.className = classe;
+    td.textContent = texto;
+    return td;
+}
+
+function botao(texto, classe, aoClicar) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'btn ' + classe;
+    b.textContent = texto;
+    b.addEventListener('click', aoClicar);
+    return b;
+}
+
+async function resolver(chamado, acao) {
+    const pergunta = acao === 'nenhum'
+        ? `Encerrar o chamado de ${chamado.nome} sem registrar ponto?`
+        : `Registrar ${acao === 'entrada' ? 'a ENTRADA' : 'a SAÍDA'} de ${chamado.nome} agora?`;
+    if (!confirm(pergunta)) return;
+
+    try {
+        const res = await fetch(urlResolver(chamado.id), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ acao })
+        });
+        const data = await res.json();
+        mostrarStatus(data.message, res.ok);
+    } catch (err) {
+        mostrarStatus('Erro ao resolver chamado: ' + err.message, false);
+    }
+    carregarChamados();
+}
+
+function desenhar(dados) {
+    const abertos = document.getElementById('abertos-tbody');
+    const resolvidos = document.getElementById('resolvidos-tbody');
+    abertos.innerHTML = '';
+    resolvidos.innerHTML = '';
+    document.getElementById('sem-abertos').style.display = dados.abertos.length ? 'none' : 'block';
+    document.getElementById('sem-resolvidos').style.display = dados.resolvidos.length ? 'none' : 'block';
+
+    dados.abertos.forEach(c => {
+        const tr = document.createElement('tr');
+        tr.append(
+            celula(c.nome, 'tabela-usuario'),
+            celula(c.motivo),
+            celula(new Date(c.criado_em).toLocaleString('pt-BR'), 'tabela-data')
+        );
+        const acoes = document.createElement('td');
+        acoes.className = 'chamado-acoes';
+        const sugerida = c.tipo_sugerido;
+        const outra = sugerida === 'entrada' ? 'saida' : 'entrada';
+        const nome = t => (t === 'entrada' ? 'Entrada' : 'Saída');
+        acoes.append(
+            botao(nome(sugerida), 'btn-primary', () => resolver(c, sugerida)),
+            botao(nome(outra), 'btn-secondary', () => resolver(c, outra)),
+            botao('Encerrar sem registro', 'btn-link', () => resolver(c, 'nenhum'))
+        );
+        tr.appendChild(acoes);
+        abertos.appendChild(tr);
+    });
+
+    dados.resolvidos.forEach(c => {
+        const tr = document.createElement('tr');
+        tr.append(
+            celula(c.nome, 'tabela-usuario'),
+            celula(c.motivo),
+            celula(c.resolucao + (c.resolvido_por ? ` (por ${c.resolvido_por})` : '')),
+            celula(new Date(c.resolvido_em).toLocaleString('pt-BR'), 'tabela-data')
+        );
+        resolvidos.appendChild(tr);
+    });
+}
+
+async function carregarChamados() {
+    try {
+        const res = await fetch(URL_CHAMADOS_DADOS);
+        if (!res.ok) throw new Error('status ' + res.status);
+        desenhar(await res.json());
+    } catch (err) {
+        console.error('Erro ao carregar chamados:', err);
+        mostrarStatus('Erro ao carregar chamados.', false);
+    }
+}
+
+window.addEventListener('load', () => {
+    carregarChamados();
+    // Atualiza sozinha para o suporte ver chamados novos na hora
+    setInterval(carregarChamados, 15000);
+});
+</script>
+{% endblock %}
